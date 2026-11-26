@@ -1,0 +1,66 @@
+# Point email code
+
+Every live email template for thepoint.ng, by platform. The code here should match what's pasted into each platform. When something changes, update it here first, then paste it into the platform.
+
+Last updated: 26 Nov 2026
+
+## Shopify notifications (`shopify/notifications/`)
+Paste into Settings → Notifications → [notification] → Edit code. Liquid.
+
+| File | Notification |
+|---|---|
+| order-confirmation | Order confirmation |
+| draft-order-invoice | Draft order invoice (bank transfer details) |
+| order-invoice | Order invoice |
+| order-edited | Order edited |
+| order-canceled | Order canceled |
+| order-payment-receipt | Order payment receipt |
+| order-refund | Order refund |
+| order-link | Order link |
+| payment-request | Payment request (fulfillment invoice) |
+| payment-reminder | Payment reminder |
+| payment-error | Payment error |
+| pending-payment-error | Pending payment error |
+| pending-payment-success | Pending payment success |
+| shipping-confirmation | Shipping confirmation |
+| shipping-update | Shipping update |
+| out-for-delivery | Out for delivery |
+| delivered | Delivered |
+| return-requested | Return / cancellation request sent |
+| return-approved | Return approved |
+| return-created | Return created (label ready) |
+| return-declined | Return declined |
+| cancellation-declined | Cancellation request declined |
+| gift-card | Gift card created |
+| gift-card-receipt | Gift card receipt |
+| account-invite | Customer account invite |
+| account-welcome | Customer account welcome |
+| password-reset | Customer password reset |
+| payment-method-request | Customer payment method update request |
+| email-change-confirmation | Customer email address changed |
+
+## Klaviyo flows (`klaviyo/`)
+Paste into the flow email's HTML editor. Klaviyo adds UTMs automatically (source Klaviyo, medium email, campaign = flow name, content = message name), so no UTMs are hardcoded.
+
+| Folder | Flow |
+|---|---|
+| site-abandonment | Flow01_SiteAbandonment |
+| browse-abandonment | Flow02_BrowseAbandonment (emails 1 and 2) |
+| cart-abandonment | Flow03_AbandonedCart (emails 1 and 2) |
+| checkout-abandonment | Flow04_AbandonedCheckout (emails 1 and 2) |
+| back-in-stock | BackInStock (emails 1 and 2) |
+
+## Zoho Campaigns (`zoho/`)
+Paste into the campaign's HTML editor. Use single quotes for font names inside `style=""` (Zoho breaks double quotes).
+
+| File | Email |
+|---|---|
+| welcome/1-welcome | Welcome series, email 1 |
+| welcome/2-new-devices | Welcome series, email 2 (new devices) |
+| welcome/3-why-point | Welcome series, email 3 (free shipping / why Point) |
+| campaigns/moonshot-followup | Moonshot event follow-up |
+| survey/1-post-delivery-survey | Post-delivery survey |
+| survey/2-survey-reminder | Survey reminder |
+
+## Tracking (`tracking/`)
+`Point_UTM_Tracker.xlsx`: UTM links, Smart URLs, QR codes and the email link map.

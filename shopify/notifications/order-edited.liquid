@@ -1,0 +1,1363 @@
+{% assign delivery_method_types = delivery_agreements | map: 'delivery_method_type' | uniq %}
+{% if delivery_method_types.size > 1 %}
+  {% assign has_split_cart = true %}
+{% else %}
+  {% assign has_split_cart = false %}
+{% endif %}
+{% capture email_title %}Your order was updated {% endcapture %}
+<!DOCTYPE html>
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office">
+  <head>
+  <title>{{ email_title }}</title>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="x-apple-disable-message-reformatting">
+  <meta name="color-scheme" content="light only">
+  <meta name="supported-color-schemes" content="light">
+  <link rel="stylesheet" type="text/css" href="/assets/notifications/styles.css">
+
+  <!--[if !mso]><!-->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500&display=swap" rel="stylesheet" type="text/css">
+  <link href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@400,500,700,800&display=swap" rel="stylesheet" type="text/css">
+  <!--<![endif]-->
+
+  <!--[if mso]>
+  <noscript><xml><o:OfficeDocumentSettings><o:PixelsPerInch>96</o:PixelsPerInch></o:OfficeDocumentSettings></xml></noscript>
+  <style>
+    body, table, td, p, a, span, h1, h2, h3, h4 { font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif !important; }
+  </style>
+  <![endif]-->
+
+<style>
+  /* ---------- Reset ---------- */
+  body, table, td, p, a, span { -webkit-text-size-adjust: 100%; -ms-text-size-adjust: 100%; }
+  body { margin: 0 !important; padding: 0 !important; width: 100% !important; background-color: #FFFFFF; }
+  table, td { mso-table-lspace: 0pt; mso-table-rspace: 0pt; }
+  img { border: 0; outline: none; text-decoration: none; -ms-interpolation-mode: bicubic; }
+  a[x-apple-data-detectors] { color: inherit !important; text-decoration: none !important; }
+
+  /* ---------- Links ---------- */
+  a, a:visited { color: #231F20; text-decoration: underline; text-decoration-color: #5C5C5C; text-underline-offset: 3px; }
+  a:hover, a:active { color: #00AEEF !important; text-decoration-color: #00AEEF !important; }
+
+  /* ---------- Type ---------- */
+  .point-card, .point-card p, .point-card td, .point-card span {
+    font-family: 'Inter Tight', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    font-weight: 400;
+  }
+  .point-card strong, .point-card b { font-weight: 500; }
+  .point-card h1, .point-card h2, .point-card h3, .point-card h4 {
+    font-family: 'Cabinet Grotesk', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    color: #231F20;
+  }
+
+  /* ---------- Message card ---------- */
+  .email-body p { margin: 0 0 12px; font-size: 16px; font-weight: 400; line-height: 1.6; color: #4A3D3B; }
+  .email-body b { color: #231F20; font-weight: 500; }
+  .email-body .estimated_delivery__title { display: block; margin: 16px 0 8px; font-family: 'Inter Tight', 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size: 11px; font-weight: 500; line-height: 1.4; letter-spacing: 0.08em; text-transform: uppercase; color: #5C5C5C; }
+
+  /* ---------- Order list (Shopify classes) ---------- */
+  .point-card .order-list__item__cell,
+  .point-card .order-list__parent_item__cell { padding-top: 16px; padding-bottom: 16px; }
+  .point-card .order-list__product-image { border-radius: 10px !important; border: 1px solid #9E9E9E !important; }
+  .point-card .order-list__no-image-cell { border-radius: 10px !important; background-color: #FFFFFF !important; }
+  .point-card .order-list__item-title { font-size: 15px; font-weight: 500; line-height: 1.4; color: #231F20; }
+  .point-card .order-list__item-variant,
+  .point-card .order-list__item-property,
+  .point-card .order-list__unit-price { font-size: 13px; font-weight: 400; line-height: 1.5; color: #5C5C5C; }
+  .point-card .order-list__item-price { margin: 0; font-size: 15px; font-weight: 500; color: #231F20; text-align: right; }
+  .point-card .order-list__item-original-price { font-size: 13px; font-weight: 400; color: #5C5C5C; }
+  .point-card .order-list__item-refunded { font-size: 12px; font-weight: 500; color: #00AEEF; }
+  .point-card .order-list__item-discount-allocation,
+  .point-card .subtotal-line__discount { font-size: 12px; font-weight: 400; color: #5C5C5C; }
+  .point-card .order-list__delivery-method-type { margin: 20px 0 4px; font-family: 'Cabinet Grotesk', 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size: 15px; font-weight: 400; color: #231F20; }
+  .point-card .order-list__estimated-delivery { margin: 0 0 4px; font-size: 13px; font-weight: 400; color: #5C5C5C; }
+  .point-card .order-list__delivery-method-type-separator { border: 0; border-top: 1px solid #9E9E9E; margin: 20px 0; }
+
+  /* ---------- Payment summary (Shopify classes) ---------- */
+  .point-card .subtotal-line__title p { margin: 0; padding: 6px 0; font-size: 14px; font-weight: 400; line-height: 1.5; color: #5C5C5C; }
+  .point-card .subtotal-line__value { font-size: 14px; font-weight: 400; color: #231F20; text-align: right; }
+  .point-card .subtotal-line__value strong { font-weight: 500; }
+  .point-card .subtotal-table--total { margin-top: 12px; border-top: 1px solid #9E9E9E; }
+  .point-card .subtotal-table--total .subtotal-line__title p { padding-top: 16px; }
+  .point-card .subtotal-table--total .subtotal-line__title span { font-size: 16px; font-weight: 500; color: #231F20; }
+  .point-card .subtotal-table--total .subtotal-line__value strong { font-family: 'Cabinet Grotesk', 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size: 20px; font-weight: 500; color: #231F20; }
+  .point-card .total-discount { font-size: 13px; font-weight: 400; color: #5C5C5C; }
+  .point-card .total-discount--amount { font-weight: 500; color: #231F20; }
+  .point-card .subtotal-table__line { border-top: 1px solid #9E9E9E; }
+
+  /* ---------- Customer info (Shopify classes) ---------- */
+  .point-card .customer-info__item { width: 50%; padding: 0 16px 20px 0; vertical-align: top; font-size: 14px; font-weight: 400; line-height: 1.6; color: #231F20; }
+  .point-card .customer-info__item h4 { margin: 0 0 8px; font-family: 'Inter Tight', 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size: 11px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: #5C5C5C; }
+  .point-card .customer-info__item p { margin: 0; font-size: 14px; font-weight: 400; line-height: 1.6; color: #231F20; }
+  .point-card .customer-info__item-credit { vertical-align: middle; margin-right: 6px; }
+
+  /* ---------- Template extras ---------- */
+  .point-card .order-list__item-update-status { font-size: 12px; font-weight: 500; color: #00AEEF; }
+  .point-card .tracking-numbers a { color: #231F20; }
+  .point-card .return-instructions ol { margin: 10px 0 0; padding-left: 20px; }
+  .point-card .return-instructions li { margin: 0 0 6px; font-size: 14px; line-height: 1.6; color: #4A3D3B; }
+
+  /* ---------- Buttons ---------- */
+  .btn--primary:hover { background-color: #00AEEF !important; }
+  .btn--primary:hover .btn__link { background-color: #00AEEF !important; border-color: #00AEEF !important; color: #FFFFFF !important; }
+  .btn--secondary:hover .btn__link { background-color: transparent !important; border-color: transparent !important; color: #00AEEF !important; }
+  .btn__link:hover { text-decoration: none !important; }
+  .shop-app-link:hover { background-color: #4524C9 !important; color: #FFFFFF !important; }
+
+  /* ---------- Footer ---------- */
+  .social-link, .social-link:hover, .social-link:focus, .social-link:active { background: transparent !important; border: 0 !important; outline: none !important; text-decoration: none !important; opacity: 1 !important; }
+  .social-link img, .social-link:hover img { opacity: 1 !important; filter: none !important; }
+  .footer-link:hover { color: #00AEEF !important; text-decoration-color: #00AEEF !important; }
+
+  /* ---------- Mobile ---------- */
+  @media only screen and (max-width: 620px) {
+    .point-outer { padding: 16px 10px !important; }
+    .card-pad { padding: 24px 20px !important; }
+    .hero-title { font-size: 26px !important; }
+    .btn__link { font-size: 14px !important; padding-left: 8px !important; padding-right: 8px !important; }
+    .point-card .customer-info__item { display: block !important; width: 100% !important; padding-right: 0 !important; }
+    .logo-desktop { display: none !important; }
+    .logo-mobile { display: block !important; max-height: none !important; overflow: visible !important; }
+  }
+</style>
+</head>
+
+  <body style="margin:0; padding:0; background-color:#FFFFFF;">
+    <!-- Preheader (hidden) -->
+    <div style="display:none; max-height:0; overflow:hidden; mso-hide:all; font-size:1px; line-height:1px; color:#FFFFFF; opacity:0;">{{ email_title | strip }} Order {{ order_name }}</div>
+
+    <table class="point-body" role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#FFFFFF" style="background-color:#FFFFFF; width:100%;">
+      <tr>
+        <td class="point-outer" align="center" style="padding:32px 12px;">
+          <!--[if mso]><table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" align="center"><tr><td><![endif]-->
+          <table class="point-wrapper" role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:600px; width:100%;">
+
+            <!-- ===================== HEADER ===================== -->
+            <tr>
+              <td class="point-card card-pad" bgcolor="#EAEAEA" style="background-color:#EAEAEA; border-radius:10px; padding:24px 32px;">
+                <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+                  <!-- Logo: fills the card width -->
+                  <tr>
+                    <td style="padding:0; line-height:0;">
+                      {%- if shop.email_logo_url %}
+                        <!-- Desktop logo (Content → Files) -->
+                        <img class="logo-desktop" src="https://cdn.shopify.com/s/files/1/0795/4241/9685/files/logo-desktop.png?v=1790125927" alt="{{ shop.name }}" width="536" style="display:block; width:100%; max-width:100%; height:auto; border:0;">
+
+                        <!-- Mobile logo (Content → Files) -->
+                        <!--[if !mso]><!-->
+                        <div class="logo-mobile" style="display:none; max-height:0; overflow:hidden; mso-hide:all;">
+                          <img src="https://cdn.shopify.com/s/files/1/0795/4241/9685/files/logo-mobile.png?v=1790167001" alt="{{ shop.name }}" width="536" style="display:block; width:100%; max-width:100%; height:auto; border:0;">
+                        </div>
+                        <!--<![endif]-->
+                      {%- else %}
+                        <h1 class="shop-name__text" style="margin:0; font-family:'Cabinet Grotesk','Helvetica Neue',Helvetica,Arial,sans-serif; font-size:24px; font-weight:800; line-height:1.2; color:#231F20;">
+                          <a href="{{ shop.url }}?utm_source=shopify&utm_medium=email&utm_campaign=order_edited&utm_content=header_logo" style="color:#231F20; text-decoration:none;">{{ shop.name }}</a>
+                        </h1>
+                      {%- endif %}
+                    </td>
+                  </tr>
+                  <!-- Order number: own row, right-aligned -->
+                  <tr>
+                    <td align="right" style="padding:16px 0 0; text-align:right;">
+                      <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="display:inline-table; margin:0; border-collapse:separate;">
+                        <tr>
+                          <td style="padding:0; line-height:1;">
+                            <span class="order-number__text" style="font-family:'Inter Tight','Helvetica Neue',Helvetica,Arial,sans-serif; font-size:18px; font-weight:500; line-height:1; color:#231F20; white-space:nowrap;">Order {{ order_name }}</span>
+                          </td>
+                        </tr>
+                        {%- if po_number %}
+                          <tr>
+                            <td align="right" style="padding:6px 0 0; text-align:right; line-height:1;">
+                              <span class="po-number__text" style="font-family:'Inter Tight','Helvetica Neue',Helvetica,Arial,sans-serif; font-size:12px; font-weight:400; line-height:1; color:#5C5C5C;">PO number #{{ po_number }}</span>
+                            </td>
+                          </tr>
+                        {%- endif %}
+                      </table>
+                    </td>
+                  </tr>
+                </table>
+              </td>
+            </tr>
+
+            <tr><td height="10" style="height:10px; font-size:0; line-height:0;">&nbsp;</td></tr>
+
+            <!-- ===================== MESSAGE ===================== -->
+            <tr>
+              <td class="point-card card-pad" bgcolor="#EAEAEA" style="background-color:#EAEAEA; border-radius:10px; padding:40px 32px;">
+                <h2 class="hero-title" style="margin:0 0 16px; font-family:'Cabinet Grotesk','Helvetica Neue',Helvetica,Arial,sans-serif; font-size:30px; font-weight:600; line-height:1.2; letter-spacing:0; color:#231F20;">{{ email_title }}</h2>
+                <div class="email-body" style="font-weight:400; font-family:'Inter Tight','Helvetica Neue',Helvetica,Arial,sans-serif; font-size:16px; line-height:1.6; color:#4A3D3B;">
+            <p>{{ email_body }}</p>
+            {% if custom_message != blank %}
+            <p>{{ custom_message }}</p>
+            {% endif %}
+                </div>
+
+              </td>
+            </tr>
+
+            <tr><td height="10" style="height:10px; font-size:0; line-height:0;">&nbsp;</td></tr>
+
+            <!-- ===================== UPDATED ORDER ===================== -->
+            <tr>
+              <td class="point-card card-pad" bgcolor="#EAEAEA" style="background-color:#EAEAEA; border-radius:10px; padding:32px;">
+                <h3 style="margin:0 0 8px; font-family:'Cabinet Grotesk','Helvetica Neue',Helvetica,Arial,sans-serif; font-size:22px; font-weight:500; line-height:1.3; color:#231F20;">Updated order</h3>
+            {% if has_split_cart %}
+              
+<table class="row">
+  {% for line in subtotal_line_items %}
+    {% unless line.delivery_agreement %}
+      {% assign legacy_separator = true %}
+      
+<tr class="order-list__item">
+  <td class="order-list__item__cell">
+    <table>
+      <td>
+        {% if line.image %}
+          <img src="{{ line | img_url: 'compact_cropped' }}" align="left" width="60" height="60" class="order-list__product-image"/>
+        {% endif %}
+      </td>
+      <td class="order-list__product-description-cell">
+        {% if line.product.title %}
+          {% assign line_title = line.product.title %}
+        {% else %}
+          {% assign line_title = line.title %}
+        {% endif %}
+
+        {% if line.quantity < line.quantity %}
+          {% capture line_display %}
+            {{ line.quantity }} of {{ line.quantity }}
+          {% endcapture %}
+        {% else %}
+          {% capture line_display %}
+            {{ line.quantity }}
+          {% endcapture %}
+        {% endif %}
+
+        <span class="order-list__item-title">{{ line_title }}&nbsp;&times;&nbsp;{{ line_display }}</span><br/>
+
+        {% if line.variant.title != 'Default Title' %}
+          <span class="order-list__item-variant">{{ line.variant.title }}</span><br/>
+        {% endif %}
+
+          {% if line.gift_card and line.properties["__shopify_send_gift_card_to_recipient"] %}
+            {% for property in line.properties %}
+  {% assign property_first_char = property.first | slice: 0 %}
+  {% if property.last != blank and property_first_char != '_' %}
+    <div class="order-list__item-property">
+      <dt>{{ property.first }}:</dt>
+      <dd>
+      {% if property.last contains '/uploads/' %}
+        <a href="{{ property.last }}" class="link" target="_blank">
+        {{ property.last | split: '/' | last }}
+        </a>
+      {% else %}
+        {{ property.last }}
+      {% endif %}
+      </dd>
+    </div>
+  {% endif %}
+{% endfor %}
+
+          {% endif %}
+
+        {% if line.selling_plan_allocation %}
+          <span class="order-list__item-variant">{{ line.selling_plan_allocation.selling_plan.name }}</span><br/>
+        {% endif %}
+
+        {% if line.discount_allocations %}
+          {% for discount_allocation in line.discount_allocations %}
+            {% if discount_allocation.discount_application.target_selection != 'all' %}
+              <span class="order-list__item-discount-allocation">
+                <img src="{{ 'notifications/discounttag.png' | shopify_asset_url }}" width="18" height="18" class="discount-tag-icon" />
+                <span>
+                  {{ discount_allocation.discount_application.title | upcase }}
+                  (-{{ discount_allocation.amount | money }})
+                </span>
+              </span>
+            {% endif %}
+          {% endfor %}
+        {% endif %}
+      </td>
+        <td class="order-list__price-cell">
+          {% if line.original_line_price != line.final_line_price %}
+            <del class="order-list__item-original-price">{{ line.original_line_price | money }}</del>
+          {% endif %}
+          <p class="order-list__item-price">
+            {% if line.final_line_price > 0 %}
+              {{ line.final_line_price | money }}
+              {% if line.unit_price_measurement %}
+  <div class="order-list__unit-price">
+    {{- line.unit_price | unit_price_with_measurement: line.unit_price_measurement -}}
+  </div>
+{% endif %}
+            {% else %}
+              Free
+            {% endif %}
+          </p>
+        </td>
+    </table>
+  </td>
+</tr>
+
+    {% endunless %}
+  {% endfor %}
+</table>
+
+{% if legacy_separator %}
+  <hr class="order-list__delivery-method-type-separator">
+{% endif %}
+
+{% for delivery_agreement in delivery_agreements %}
+  {% if delivery_agreement.line_items != blank %}
+    {% if delivery_agreements.size > 1 %}
+      <h4 class="order-list__delivery-method-type">
+        {{ delivery_agreement.delivery_method_name }}  items
+      </h4>
+    {% endif %}
+    <table class="row">
+      {% for line in delivery_agreement.line_items %}
+        
+<tr class="order-list__item">
+  <td class="order-list__item__cell">
+    <table>
+      <td>
+        {% if line.image %}
+          <img src="{{ line | img_url: 'compact_cropped' }}" align="left" width="60" height="60" class="order-list__product-image"/>
+        {% endif %}
+      </td>
+      <td class="order-list__product-description-cell">
+        {% if line.product.title %}
+          {% assign line_title = line.product.title %}
+        {% else %}
+          {% assign line_title = line.title %}
+        {% endif %}
+
+        {% if line.quantity < line.quantity %}
+          {% capture line_display %}
+            {{ line.quantity }} of {{ line.quantity }}
+          {% endcapture %}
+        {% else %}
+          {% capture line_display %}
+            {{ line.quantity }}
+          {% endcapture %}
+        {% endif %}
+
+        <span class="order-list__item-title">{{ line_title }}&nbsp;&times;&nbsp;{{ line_display }}</span><br/>
+
+        {% if line.variant.title != 'Default Title' %}
+          <span class="order-list__item-variant">{{ line.variant.title }}</span><br/>
+        {% endif %}
+
+          {% if line.gift_card and line.properties["__shopify_send_gift_card_to_recipient"] %}
+            {% for property in line.properties %}
+  {% assign property_first_char = property.first | slice: 0 %}
+  {% if property.last != blank and property_first_char != '_' %}
+    <div class="order-list__item-property">
+      <dt>{{ property.first }}:</dt>
+      <dd>
+      {% if property.last contains '/uploads/' %}
+        <a href="{{ property.last }}" class="link" target="_blank">
+        {{ property.last | split: '/' | last }}
+        </a>
+      {% else %}
+        {{ property.last }}
+      {% endif %}
+      </dd>
+    </div>
+  {% endif %}
+{% endfor %}
+
+          {% endif %}
+
+        {% if line.selling_plan_allocation %}
+          <span class="order-list__item-variant">{{ line.selling_plan_allocation.selling_plan.name }}</span><br/>
+        {% endif %}
+
+        {% if line.discount_allocations %}
+          {% for discount_allocation in line.discount_allocations %}
+            {% if discount_allocation.discount_application.target_selection != 'all' %}
+              <span class="order-list__item-discount-allocation">
+                <img src="{{ 'notifications/discounttag.png' | shopify_asset_url }}" width="18" height="18" class="discount-tag-icon" />
+                <span>
+                  {{ discount_allocation.discount_application.title | upcase }}
+                  (-{{ discount_allocation.amount | money }})
+                </span>
+              </span>
+            {% endif %}
+          {% endfor %}
+        {% endif %}
+      </td>
+        <td class="order-list__price-cell">
+          {% if line.original_line_price != line.final_line_price %}
+            <del class="order-list__item-original-price">{{ line.original_line_price | money }}</del>
+          {% endif %}
+          <p class="order-list__item-price">
+            {% if line.final_line_price > 0 %}
+              {{ line.final_line_price | money }}
+              {% if line.unit_price_measurement %}
+  <div class="order-list__unit-price">
+    {{- line.unit_price | unit_price_with_measurement: line.unit_price_measurement -}}
+  </div>
+{% endif %}
+            {% else %}
+              Free
+            {% endif %}
+          </p>
+        </td>
+    </table>
+  </td>
+</tr>
+
+      {% endfor %}
+    </table>
+
+    {% unless forloop.last %}
+    <hr class="order-list__delivery-method-type-separator">
+    {% endunless %}
+  {% endif %}
+{% endfor %}
+
+            {% else %}
+              
+<table class="row">
+  {% for line in subtotal_line_items %}
+    
+<tr class="order-list__item">
+  <td class="order-list__item__cell">
+    <table>
+      <td>
+        {% if line.image %}
+          <img src="{{ line | img_url: 'compact_cropped' }}" align="left" width="60" height="60" class="order-list__product-image"/>
+        {% endif %}
+      </td>
+      <td class="order-list__product-description-cell">
+        {% if line.product.title %}
+          {% assign line_title = line.product.title %}
+        {% else %}
+          {% assign line_title = line.title %}
+        {% endif %}
+
+        {% if line.quantity < line.quantity %}
+          {% capture line_display %}
+            {{ line.quantity }} of {{ line.quantity }}
+          {% endcapture %}
+        {% else %}
+          {% capture line_display %}
+            {{ line.quantity }}
+          {% endcapture %}
+        {% endif %}
+
+        <span class="order-list__item-title">{{ line_title }}&nbsp;&times;&nbsp;{{ line_display }}</span><br/>
+
+        {% if line.variant.title != 'Default Title' %}
+          <span class="order-list__item-variant">{{ line.variant.title }}</span><br/>
+        {% endif %}
+
+          {% if line.gift_card and line.properties["__shopify_send_gift_card_to_recipient"] %}
+            {% for property in line.properties %}
+  {% assign property_first_char = property.first | slice: 0 %}
+  {% if property.last != blank and property_first_char != '_' %}
+    <div class="order-list__item-property">
+      <dt>{{ property.first }}:</dt>
+      <dd>
+      {% if property.last contains '/uploads/' %}
+        <a href="{{ property.last }}" class="link" target="_blank">
+        {{ property.last | split: '/' | last }}
+        </a>
+      {% else %}
+        {{ property.last }}
+      {% endif %}
+      </dd>
+    </div>
+  {% endif %}
+{% endfor %}
+
+          {% endif %}
+
+        {% if line.selling_plan_allocation %}
+          <span class="order-list__item-variant">{{ line.selling_plan_allocation.selling_plan.name }}</span><br/>
+        {% endif %}
+
+        {% if line.discount_allocations %}
+          {% for discount_allocation in line.discount_allocations %}
+            {% if discount_allocation.discount_application.target_selection != 'all' %}
+              <span class="order-list__item-discount-allocation">
+                <img src="{{ 'notifications/discounttag.png' | shopify_asset_url }}" width="18" height="18" class="discount-tag-icon" />
+                <span>
+                  {{ discount_allocation.discount_application.title | upcase }}
+                  (-{{ discount_allocation.amount | money }})
+                </span>
+              </span>
+            {% endif %}
+          {% endfor %}
+        {% endif %}
+      </td>
+        <td class="order-list__price-cell">
+          {% if line.original_line_price != line.final_line_price %}
+            <del class="order-list__item-original-price">{{ line.original_line_price | money }}</del>
+          {% endif %}
+          <p class="order-list__item-price">
+            {% if line.final_line_price > 0 %}
+              {{ line.final_line_price | money }}
+              {% if line.unit_price_measurement %}
+  <div class="order-list__unit-price">
+    {{- line.unit_price | unit_price_with_measurement: line.unit_price_measurement -}}
+  </div>
+{% endif %}
+            {% else %}
+              Free
+            {% endif %}
+          </p>
+        </td>
+    </table>
+  </td>
+</tr>
+
+  {% endfor %}
+</table>
+
+            {% endif %}
+
+              </td>
+            </tr>
+
+            <tr><td height="10" style="height:10px; font-size:0; line-height:0;">&nbsp;</td></tr>
+
+            <!-- ===================== PAYMENT SUMMARY ===================== -->
+            <tr>
+              <td class="point-card card-pad" bgcolor="#EAEAEA" style="background-color:#EAEAEA; border-radius:10px; padding:32px;">
+                <h3 style="margin:0 0 12px; font-family:'Cabinet Grotesk','Helvetica Neue',Helvetica,Arial,sans-serif; font-size:22px; font-weight:500; line-height:1.3; color:#231F20;">Payment summary</h3>
+            <table class="row subtotal-lines" role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+  <tr>
+    <td>
+      <table class="row subtotal-table">
+
+        
+{% assign total_order_discount_amount = 0 %}
+{% assign has_shipping_discount = false %}
+{% assign epsilon = 0.00001 %}
+
+{% for discount_application in discount_applications %}
+  {% if discount_application.target_selection == 'all' and discount_application.target_type == 'line_item' %}
+    {% assign order_discount_count = order_discount_count | plus: 1 %}
+    {% assign total_order_discount_amount = total_order_discount_amount | plus: discount_application.total_allocated_amount %}
+  {% endif %}
+  {% if discount_application.target_type == 'shipping_line' %}
+    {% assign has_shipping_discount = true %}
+    {% assign shipping_discount_title = discount_application.title %}
+    {% assign discount_value_price = discount_application.total_allocated_amount %}
+    {% assign shipping_amount_minus_discount_value_price = shipping_price | minus: discount_value_price %}
+    {% assign shipping_amount_minus_discount_value_price_abs = shipping_amount_minus_discount_value_price | abs %}
+    {% assign discount_application_value_type = discount_application.value_type | strip %}
+    {% if shipping_amount_minus_discount_value_price_abs < epsilon or discount_application_value_type == 'percentage' and discount_application.value == 100 %}
+      {% assign free_shipping = true %}
+    {% else %}
+      {% assign discounted_shipping_price = shipping_amount_minus_discount_value_price %}
+    {% endif %}
+  {% endif %}
+{% endfor %}
+
+
+  
+<tr class="subtotal-line">
+  <td class="subtotal-line__title">
+    <p>
+      <span>Subtotal</span>
+    </p>
+  </td>
+  <td class="subtotal-line__value">
+      <strong>{{ subtotal_price | plus: total_order_discount_amount | money }}</strong>
+  </td>
+</tr>
+
+
+
+{% if order_discount_count > 0 %}
+  {% if order_discount_count == 1 %}
+    
+<tr class="subtotal-line">
+  <td class="subtotal-line__title">
+    <p>
+      <span>Order discount</span>
+    </p>
+  </td>
+  <td class="subtotal-line__value">
+      <strong>-{{ total_order_discount_amount | money }}</strong>
+  </td>
+</tr>
+
+  {% endif %}
+  {% if order_discount_count > 1 %}
+    
+<tr class="subtotal-line">
+  <td class="subtotal-line__title">
+    <p>
+      <span>Order discounts</span>
+    </p>
+  </td>
+  <td class="subtotal-line__value">
+      <strong>-{{ total_order_discount_amount | money }}</strong>
+  </td>
+</tr>
+
+  {% endif %}
+  {% for discount_application in discount_applications %}
+    {% if discount_application.target_selection == 'all' and discount_application.target_type != 'shipping_line' %}
+      <tr class="subtotal-line">
+  <td class="subtotal-line__title">
+    <p>
+      <span class="subtotal-line__discount">
+        <img src="{{ 'notifications/discounttag.png' | shopify_asset_url }}" width="18" height="18" class="discount-tag-icon" />
+        <span class="subtotal-line__discount-title">
+            {{ discount_application.title }} (-{{ discount_application.total_allocated_amount | money }})
+        </span>
+      </span>
+    </p>
+  </td>
+</tr>
+
+    {% endif %}
+  {% endfor %}
+{% endif %}
+
+
+        {% unless retail_delivery_only %}
+          {% assign shipping_type_total = 0 %}
+          {% assign shipping_type_original_total = 0 %}
+          {% for method in shipping_methods %}
+            {% assign shipping_type_total = shipping_type_total | plus: method.price_with_discounts %}
+            {% assign shipping_type_original_total = shipping_type_original_total | plus: method.original_price %}
+          {% endfor %}
+          {% assign pickup_type_total = 0 %}
+          {% for method in pickup_methods %}
+            {% assign pickup_type_total = pickup_type_total | plus: method.price_with_discounts %}
+          {% endfor %}
+          {% assign render_fallback_delivery_subtotal = false %}
+          {% if shipping_methods.size == 0 and pickup_methods.size == 0 %}
+            {% assign render_fallback_delivery_subtotal = true %}
+          {% endif %}
+          {% if delivery_method_for_subtotal == 'pick-up' and pickup_methods.size == 0 %}
+            {% assign render_fallback_delivery_subtotal = true %}
+          {% endif %}
+          {% if shipping_methods.size > 0 and render_fallback_delivery_subtotal != true %}
+            {% if has_shipping_discount %}
+              {% if free_shipping == true or shipping_type_total == 0 %}
+                
+<tr class="subtotal-line">
+  <td class="subtotal-line__title">
+    <p>
+      <span>Shipping</span>
+    </p>
+  </td>
+  <td class="subtotal-line__value">
+    <del>{% if shipping_type_original_total != 0 %}{{ shipping_type_original_total | money }}{% endif %} </del>
+      <strong>Free</strong>
+  </td>
+</tr>
+
+              {% else %}
+                
+<tr class="subtotal-line">
+  <td class="subtotal-line__title">
+    <p>
+      <span>Shipping</span>
+    </p>
+  </td>
+  <td class="subtotal-line__value">
+      <strong>{{ shipping_type_total | money }}</strong>
+  </td>
+</tr>
+
+              {% endif %}
+              <tr class="subtotal-line">
+  <td class="subtotal-line__title">
+    <p>
+      <span class="subtotal-line__discount">
+        <img src="{{ 'notifications/discounttag.png' | shopify_asset_url }}" width="18" height="18" class="discount-tag-icon" />
+        <span class="subtotal-line__discount-title">
+            {{ shipping_discount_title }} 
+            {% if discount_value_price != 0 %}
+              (-{{ discount_value_price | money }})
+            {% endif %}
+        </span>
+      </span>
+    </p>
+  </td>
+</tr>
+
+            {% else %}
+              
+<tr class="subtotal-line">
+  <td class="subtotal-line__title">
+    <p>
+      <span>Shipping</span>
+    </p>
+  </td>
+  <td class="subtotal-line__value">
+      <strong>{{ shipping_type_total | money }}</strong>
+  </td>
+</tr>
+
+            {% endif %}
+          {% endif %}
+          {% if pickup_methods.size > 0 %}
+            
+<tr class="subtotal-line">
+  <td class="subtotal-line__title">
+    <p>
+      <span>Pickup</span>
+    </p>
+  </td>
+  <td class="subtotal-line__value">
+      <strong>{{ pickup_type_total | money }}</strong>
+  </td>
+</tr>
+
+            {% if has_shipping_discount and shipping_methods.size == 0 %}
+              <tr class="subtotal-line">
+  <td class="subtotal-line__title">
+    <p>
+      <span class="subtotal-line__discount">
+        <img src="{{ 'notifications/discounttag.png' | shopify_asset_url }}" width="18" height="18" class="discount-tag-icon" />
+        <span class="subtotal-line__discount-title">
+            {{ shipping_discount_title }} 
+            {% if discount_value_price != 0 %}
+              (-{{ discount_value_price | money }})
+            {% endif %}
+        </span>
+      </span>
+    </p>
+  </td>
+</tr>
+
+            {% endif %}
+          {% endif %}
+          {% if render_fallback_delivery_subtotal %}
+            {%- capture fallback_delivery_title -%}
+              {%- if delivery_method_for_subtotal == 'pick-up' -%}
+                Pickup
+              {%- else -%}
+                Shipping
+              {%- endif -%}
+            {%- endcapture -%}
+            {% if has_shipping_discount %}
+              {% if free_shipping == true or shipping_price == 0 %}
+                
+<tr class="subtotal-line">
+  <td class="subtotal-line__title">
+    <p>
+      <span>{{ fallback_delivery_title }}</span>
+    </p>
+  </td>
+  <td class="subtotal-line__value">
+    <del>{% if shipping_price != 0 %}{{ shipping_price | money }}{% endif %} </del>
+      <strong>Free</strong>
+  </td>
+</tr>
+
+              {% else %}
+                
+<tr class="subtotal-line">
+  <td class="subtotal-line__title">
+    <p>
+      <span>{{ fallback_delivery_title }}</span>
+    </p>
+  </td>
+  <td class="subtotal-line__value">
+      <strong>{{ discounted_shipping_price | money }}</strong>
+  </td>
+</tr>
+
+              {% endif %}
+              <tr class="subtotal-line">
+  <td class="subtotal-line__title">
+    <p>
+      <span class="subtotal-line__discount">
+        <img src="{{ 'notifications/discounttag.png' | shopify_asset_url }}" width="18" height="18" class="discount-tag-icon" />
+        <span class="subtotal-line__discount-title">
+            {{ shipping_discount_title }} 
+            {% if discount_value_price != 0 %}
+              (-{{ discount_value_price | money }})
+            {% endif %}
+        </span>
+      </span>
+    </p>
+  </td>
+</tr>
+
+            {% else %}
+              
+<tr class="subtotal-line">
+  <td class="subtotal-line__title">
+    <p>
+      <span>{{ fallback_delivery_title }}</span>
+    </p>
+  </td>
+  <td class="subtotal-line__value">
+      <strong>{{ shipping_price | money }}</strong>
+  </td>
+</tr>
+
+            {% endif %}
+          {% endif %}
+        {% endunless %}
+
+        {% if total_duties %}
+          
+<tr class="subtotal-line">
+  <td class="subtotal-line__title">
+    <p>
+      <span>Duties</span>
+    </p>
+  </td>
+  <td class="subtotal-line__value">
+      <strong>{{ total_duties | money }}</strong>
+  </td>
+</tr>
+
+        {% endif %}
+
+        
+{% if taxes_included == false %}
+<tr class="subtotal-line">
+  <td class="subtotal-line__title">
+    <p>
+      <span>Taxes</span>
+    </p>
+  </td>
+  <td class="subtotal-line__value">
+      <strong>{{ tax_price | money }}</strong>
+  </td>
+</tr>
+{% endif %}
+
+
+        {% if total_tip and total_tip > 0 %}
+          
+<tr class="subtotal-line">
+  <td class="subtotal-line__title">
+    <p>
+      <span>Tip</span>
+    </p>
+  </td>
+  <td class="subtotal-line__value">
+      <strong>{{ total_tip | money }}</strong>
+  </td>
+</tr>
+
+        {% endif %}
+      </table>
+
+      {% assign transaction_size = 0 %}
+      {% assign transaction_amount = 0 %}
+      {% assign net_transaction_amount_rounding = 0 %}
+      {% assign authorized_amount = 0 %}
+      {% assign has_refunds = false %}
+      {% assign shopify_pay_captured = false %}
+      {% assign shop_cash_offers_captured = false %}
+      {% for transaction in transactions %}
+        {% if transaction.kind == "sale" or transaction.kind == "capture" %}
+          {% if transaction.status == "success" %}
+            {% if transaction.payment_details.credit_card_company %}
+              {% assign shopify_pay_captured = true %}
+            {% endif %}
+            {% if transaction.gateway == "shop_cash" or transaction.gateway == "shop_offer" %}
+              {% assign shop_cash_offers_captured = true %}
+            {% endif %}
+            {% assign transaction_size = transaction_size | plus: 1 %}
+            {% assign transaction_amount = transaction_amount | plus: transaction.amount %}
+            {% if transaction.amount_rounding != nil %}
+              {% assign net_transaction_amount_rounding = net_transaction_amount_rounding | plus: transaction.amount_rounding %}
+            {% endif %}
+          {% endif %}
+        {% elsif transaction.kind == "authorization" %}
+          {% if transaction.status == "success" %}
+            {% assign authorized_amount = authorized_amount | plus: transaction.amount %}
+          {% endif %}
+        {% elsif transaction.kind == "refund" or transaction.kind == "change" %}
+          {% if transaction.status == "success" or transaction.status == "pending" %}
+            {% assign transaction_size = transaction_size | plus: 1 %}
+            {% assign transaction_amount = transaction_amount | minus: transaction.amount %}
+            {% assign has_refunds = true %}
+            {% if transaction.amount_rounding != nil %}
+              {% assign net_transaction_amount_rounding = net_transaction_amount_rounding | minus: transaction.amount_rounding %}
+            {% endif %}
+          {% endif %}
+        {% endif %}
+      {% endfor %}
+
+      {% # Add shop cash/offer transactions to totals if shopify pay is captured and shop cash/offer is not captured yet %}
+      {% if shopify_pay_captured == true and shop_cash_offers_captured == false %}
+        {% for transaction in transactions %}
+        {% if transaction.status == "success" %}
+          {% if transaction.kind == "authorization" and transaction.gateway == "shop_cash" or transaction.gateway == "shop_offer" %}
+              {% assign transaction_size = transaction_size | plus: 1 %}
+              {% assign transaction_amount = transaction_amount | plus: transaction.amount %}
+              {% if transaction.amount_rounding != nil %}
+                {% assign net_transaction_amount_rounding = net_transaction_amount_rounding | plus: transaction.amount_rounding %}
+              {% endif %}
+          {% endif %}
+        {% endif %}
+      {% endfor %}
+      {% endif %}
+      <table class="row subtotal-table subtotal-table--total">
+      {% if payment_terms and payment_terms.automatic_capture_at_fulfillment == false or b2b? %}
+        {% assign next_payment = payment_terms.next_payment %}
+        {% assign due_at_date = next_payment.due_at | date: "%b %d, %Y" %}
+        {% if net_transaction_amount_rounding != 0 %}
+          
+<tr class="subtotal-line">
+  <td class="subtotal-line__title">
+    <p>
+      <span>Total</span>
+    </p>
+  </td>
+  <td class="subtotal-line__value">
+      <strong>{{ total_price | money_with_currency }}</strong>
+  </td>
+</tr>
+
+          {% if total_discounts > 0 %}
+            <tr class="subtotal-line">
+              <td></td>
+              <td class="subtotal-line__value total-discount">
+                  You saved <span class="total-discount--amount">{{ total_discounts | money }}</span>
+              </td>
+            </tr>
+          {% endif %}
+          <tr><td colspan="2" class="subtotal-table__line"></td></tr>
+          <div class="subtotal-line__value-small">
+            
+<tr class="subtotal-line">
+  <td class="subtotal-line__title">
+    <p>
+      <span>Cash rounding</span>
+    </p>
+  </td>
+  <td class="subtotal-line__value">
+      <strong>{% if net_transaction_amount_rounding < 0 %}-{% endif %} {{ net_transaction_amount_rounding | abs | money }}</strong>
+  </td>
+</tr>
+
+          </div>
+          <tr><td colspan="2" class="subtotal-table__line"></td></tr>
+        {% endif %}
+        
+<tr class="subtotal-line">
+  <td class="subtotal-line__title">
+    <p>
+      <span>Total paid today</span>
+    </p>
+  </td>
+  <td class="subtotal-line__value">
+      <strong>{{ transaction_amount | plus: net_transaction_amount_rounding | money_with_currency }}</strong>
+  </td>
+</tr>
+
+        <div class="payment-terms">
+          {% assign next_amount_due = total_price | minus: transaction_amount | at_least: 0 %}
+          {% if next_payment %}
+            {% assign next_amount_due = next_payment.amount_due %}
+          {% elsif total_outstanding > 0 %}
+            {% assign next_amount_due = total_outstanding %}
+          {% endif %}
+
+          {% if payment_terms.type == 'receipt' %}
+            
+<tr class="subtotal-line">
+  <td class="subtotal-line__title">
+    <p>
+      <span>Total due on receipt</span>
+    </p>
+  </td>
+  <td class="subtotal-line__value">
+      <strong>{{ next_amount_due | money_with_currency }}</strong>
+  </td>
+</tr>
+
+          {% elsif payment_terms.type == 'fulfillment' %}
+            
+<tr class="subtotal-line">
+  <td class="subtotal-line__title">
+    <p>
+      <span>Total due on fulfillment</span>
+    </p>
+  </td>
+  <td class="subtotal-line__value">
+      <strong>{{ next_amount_due | money_with_currency }}</strong>
+  </td>
+</tr>
+
+          {% else %}
+            
+<tr class="subtotal-line">
+  <td class="subtotal-line__title">
+    <p>
+      <span>Total due {{ due_at_date }}</span>
+    </p>
+  </td>
+  <td class="subtotal-line__value">
+      <strong>{{ next_amount_due | money_with_currency }}</strong>
+  </td>
+</tr>
+
+          {% endif %}
+        </div>
+        {% if total_discounts > 0 and net_transaction_amount_rounding == 0 %}
+          <tr class="subtotal-line">
+            <td></td>
+            <td class="subtotal-line__value total-discount">
+                You saved <span class="total-discount--amount">{{ total_discounts | money }}</span>
+            </td>
+          </tr>
+        {% endif %}
+      {% else %}
+        
+<tr class="subtotal-line">
+  <td class="subtotal-line__title">
+    <p>
+      <span>Total</span>
+    </p>
+  </td>
+  <td class="subtotal-line__value">
+      <strong>{{ total_price | money_with_currency }}</strong>
+  </td>
+</tr>
+
+        {% if total_discounts > 0 %}
+          <tr class="subtotal-line">
+            <td></td>
+            <td class="subtotal-line__value total-discount">
+                You saved <span class="total-discount--amount">{{ total_discounts | money }}</span>
+            </td>
+          </tr>
+        {% endif %}
+        {% if net_transaction_amount_rounding != 0 %}
+          <tr><td colspan="2" class="subtotal-table__line"></td></tr>
+          <div class="subtotal-line__value-small">
+            
+<tr class="subtotal-line">
+  <td class="subtotal-line__title">
+    <p>
+      <span>Cash rounding</span>
+    </p>
+  </td>
+  <td class="subtotal-line__value">
+      <strong>{% if net_transaction_amount_rounding < 0 %}-{% endif %} {{ net_transaction_amount_rounding | abs | money }}</strong>
+  </td>
+</tr>
+
+          </div>
+          {% if financial_status == 'paid' %}
+            
+<tr class="subtotal-line">
+  <td class="subtotal-line__title">
+    <p>
+      <span>Paid</span>
+        <br>
+        <small>{{ order.transactions | map: 'gateway_display_name' | uniq | join: ', ' }}</small>
+    </p>
+  </td>
+  <td class="subtotal-line__value">
+      <strong>{{ transaction_amount | plus: net_transaction_amount_rounding | money_with_currency }}</strong>
+  </td>
+</tr>
+
+          {% endif %}
+        {% endif %}
+        {% if transaction_amount != total_price and payment_terms == nil%}
+          {% if transaction_amount == 0 and authorized_amount > 0 and has_refunds == false %}
+          {% else %}
+            <div class="payment-terms">
+              
+<tr class="subtotal-line">
+  <td class="subtotal-line__title">
+    <p>
+      <span>Total paid today</span>
+    </p>
+  </td>
+  <td class="subtotal-line__value">
+      <strong>{{ transaction_amount | plus: net_transaction_amount_rounding | money_with_currency }}</strong>
+  </td>
+</tr>
+
+            </div>
+          {% endif %}
+        {% endif %}
+      {% endif %}
+      </table>
+      {% unless taxes_included == false %}{% if tax_price > 0 %}<p class="tax-included" style="margin:6px 0 0; font-family:'Inter Tight','Helvetica Neue',Helvetica,Arial,sans-serif; font-size:13px; font-weight:400; line-height:1.5; color:#5C5C5C; text-align:left;">Including {{ tax_price | money }} in taxes</p>{% endif %}{% endunless %}
+
+      {% unless payment_terms %}
+      {% if transaction_size > 1 or transaction_amount < total_price %}
+        <table class="row subtotal-table">
+          <tr><td colspan="2" class="subtotal-table__line"></td></tr>
+          <tr><td colspan="2" class="subtotal-table__small-space"></td></tr>
+
+          {% for transaction in transactions %}
+            {% assign amount_rounding = 0 %}
+            {% if transaction.amount_rounding != 0 %}
+              {% assign amount_rounding =  transaction.amount_rounding %}
+            {% endif %}
+            {% if transaction.status == "success" and transaction.kind == "capture" or transaction.kind == "sale" %}
+              {% if transaction.payment_details.gift_card_last_four_digits %}
+                {% capture transaction_name %}Gift card (ending with {{ transaction.payment_details.gift_card_last_four_digits }}){% endcapture %}
+              {% elsif transaction.payment_details.local_payment? %}
+                {% capture transaction_name %}{{ transaction.payment_details.payment_method_display_name | default: transaction.payment_details.payment_method_name }}{% endcapture %}
+              {% elsif transaction.payment_details.credit_card_company %}
+                {% capture transaction_name %}{{ transaction.payment_details.credit_card_company }} (ending in {{ transaction.payment_details.credit_card_last_four_digits }}){% endcapture %}
+              {% else %}
+                {% capture transaction_name %}{{ transaction.gateway_display_name }}{% endcapture %}
+              {% endif %}
+
+              
+<tr class="subtotal-line">
+  <td class="subtotal-line__title">
+    <p>
+      <span>{{transaction_name}}</span>
+    </p>
+  </td>
+  <td class="subtotal-line__value">
+      <strong>{{ transaction.amount | plus: amount_rounding | money }}</strong>
+  </td>
+</tr>
+
+            {% elsif shopify_pay_captured and shop_cash_offers_captured == false and transaction.kind == "authorization" and transaction.gateway == "shop_cash" or transaction.gateway == "shop_offer" %}
+              {% capture transaction_name %}{{ transaction.gateway_display_name }}{% endcapture %}
+
+              
+<tr class="subtotal-line">
+  <td class="subtotal-line__title">
+    <p>
+      <span>{{transaction_name}}</span>
+    </p>
+  </td>
+  <td class="subtotal-line__value">
+      <strong>{{ transaction.amount | plus: amount_rounding | money }}</strong>
+  </td>
+</tr>
+
+            {% endif %}
+            {% if transaction.kind == 'refund' and transaction.gateway != "shop_offer" %}
+              {% if transaction.payment_details.gift_card_last_four_digits %}
+                {% capture refund_method_subtitle %}{{ transaction.payment_details.type | replace: '_', ' ' | capitalize }}{% endcapture %}
+              {% elsif transaction.payment_details.local_payment? %}
+                {% capture refund_method_subtitle %}{{ transaction.payment_details.payment_method_display_name | default: transaction.payment_details.payment_method_name }}{% endcapture %}
+              {% elsif transaction.payment_details.credit_card_company %}
+                {% capture refund_method_subtitle %}{{ transaction.payment_details.credit_card_company | replace: '_', ' ' | capitalize }}{% endcapture %}
+              {% else %}
+                {% capture refund_method_subtitle %}{{ transaction.gateway_display_name | replace: '_', ' ' | capitalize }}{% endcapture %}
+              {% endif %}
+
+              {% if transaction.gateway == 'shopify_store_credit' %}
+                {% assign link_url = routes.account_profile_url %}
+                {% capture link_text %}View{% endcapture %}
+              {% else %}
+                {% assign link_url = nil %}
+                {% assign link_text = nil %}
+              {% endif %}
+
+              
+<tr class="subtotal-line">
+  <td class="subtotal-line__title">
+    <p>
+      <span>Refund</span>
+        <br>
+        <small>{{ refund_method_subtitle }}</small>
+          &nbsp;&nbsp;<a href="{{ link_url }}" class="small">{{ link_text }}</a>
+    </p>
+  </td>
+  <td class="subtotal-line__value">
+      <strong>{{ transaction.amount | plus: amount_rounding | times: -1 | money }}</strong>
+  </td>
+</tr>
+
+            {% endif %}
+          {% endfor %}
+        </table>
+      {% endif %}
+
+
+      {% endunless %}
+    </td>
+  </tr>
+</table>
+
+            {% assign shopped_currency = original_presentment_currency | default: currency %}
+            {% comment %} Skip the CNY note when the buyer already shops and is charged in CNY, since it would just repeat CNY. {% endcomment %}
+            {% unless shopped_currency == "CNY" and currency == "CNY" %}
+              {% case wallet_brand %}
+              {% when "wechat_pay" %}
+                <p style="margin:12px 0 0; font-size:13px; color:#5C5C5C;">View the CNY total in WeChat</p>
+              {% when "alipay" %}
+                <p style="margin:12px 0 0; font-size:13px; color:#5C5C5C;">View the CNY total in Alipay</p>
+              {% endcase %}
+            {% endunless %}
+
+              </td>
+            </tr>
+
+            <tr><td height="10" style="height:10px; font-size:0; line-height:0;">&nbsp;</td></tr>
+
+            <!-- ===================== CUSTOMER INFORMATION ===================== -->
+            <tr>
+              <td class="point-card card-pad" bgcolor="#EAEAEA" style="background-color:#EAEAEA; border-radius:10px; padding:32px;">
+                <h3 style="margin:0 0 20px; font-family:'Cabinet Grotesk','Helvetica Neue',Helvetica,Arial,sans-serif; font-size:22px; font-weight:500; line-height:1.3; color:#231F20;">Customer information</h3>
+            <table class="row">
+              <tr>
+                {% if requires_shipping and shipping_address %}
+                <td class="customer-info__item">
+                  <h4>Shipping address</h4>
+                  {{ shipping_address | format_address }}
+                </td>
+                {% endif %}
+                {% if billing_address %}
+                <td class="customer-info__item">
+                  <h4>Billing address</h4>
+                  {{ billing_address | format_address }}
+                </td>
+                {% endif %}
+              </tr>
+            </table>
+            <table class="row">
+              <tr>
+                {% if company_location %}
+                  <td class="customer-info__item">
+                    <h4>Location</h4>
+                    <p>
+                      {{ company_location.name }}
+                    </p>
+                  </td>
+                {% endif %}
+                {% if transactions.size > 0 or payment_terms %}
+                  <td class="customer-info__item">
+                    <h4>Payment</h4>
+                    <p class="customer-info__item-content">
+                      {% if payment_terms %}
+                        {% assign due_date = payment_terms.next_payment.due_at | default: nil %}
+                        {% if payment_terms.type == 'receipt' or payment_terms.type == 'fulfillment' and payment_terms.next_payment.due_at == nil %}
+                          {{ payment_terms.translated_name }}<br>
+                        {% else %}
+                          {{ payment_terms.translated_name }}: Due {{ due_date | date: format: 'date' }}<br>
+                        {% endif %}
+                      {% endif %}
+                      {% if transactions.size > 0 %}
+                        {% for transaction in transactions %}
+                          {% if transaction.status == "success" or transaction.status == "pending" %}
+                            {% if transaction.kind == "capture" or transaction.kind == "sale" %}
+                                {% if transaction.payment_details.type == "card" %}
+                                  {% capture credit_card_url %}notifications/{{ transaction.payment_details.credit_card_company | downcase | replace: " ", "_" }}.png{% endcapture %}
+                                  <img src="{{ credit_card_url | shopify_asset_url }}" class="customer-info__item-credit" height="24">
+                                  <span>ending with {{ transaction.payment_details.credit_card_last_four_digits }}</span><br>
+                                {% elsif transaction.payment_details.local_payment? %}
+                                  <img src="{{ transaction.payment_details.payment_icon_source | payment_type_img_url }}" class="customer-info__item-credit" height="24">
+                                  <span>{{ transaction.payment_details.payment_method_display_name }}</span><br>
+                                {% elsif transaction.gateway != "shop_offer" %}
+                                  {{ transaction.gateway_display_name }}<br>
+                                {% endif %}
+                            {% endif %}
+                          {% endif %}
+                        {% endfor %}
+                      {% endif %}
+                    </p>
+                  </td>
+                {% endif %}
+              </tr>
+              <tr>
+                {% if requires_shipping and shipping_address %}
+                  {% if shipping_method %}
+                    <td class="customer-info__item">
+                      <h4>Shipping method</h4>
+                      <p>{{ shipping_method.title }}</p>
+                    </td>
+                  {% endif %}
+                {% endif %}
+              </tr>
+            </table>
+
+              </td>
+            </tr>
+            {% if order_status_url or shop.url %}
+            <tr><td height="10" style="height:10px; font-size:0; line-height:0;">&nbsp;</td></tr>
+
+            <!-- ===================== ACTIONS ===================== -->
+            <tr>
+              <td class="point-card card-pad" bgcolor="#EAEAEA" align="center" style="background-color:#EAEAEA; border-radius:10px; padding:32px; text-align:center;">
+            {% if order_status_url %}
+                <p style="margin:0 0 20px; font-family:'Inter Tight','Helvetica Neue',Helvetica,Arial,sans-serif; font-size:15px; font-weight:400; line-height:1.6; color:#4A3D3B; text-align:center;">Check your order status anytime, or keep exploring.</p>
+                <table class="btn-row" role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%; border-collapse:separate;">
+                  <tr>
+                    <td class="btn-col" width="50%" valign="middle" style="width:50%; padding:0 6px 0 0;">
+                      <table class="btn-table" role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="border-collapse:separate;">
+                        <tr>
+                          <td class="btn btn--primary" align="center" bgcolor="#231F20" style="background-color:#231F20; border-radius:5px;">
+                            <a href="{{ order_status_url }}" class="btn__link button__text" target="_blank" style="display:block; padding:16px 16px; border:1.5px solid transparent; color:#FFFFFF; font-family:'Inter Tight','Helvetica Neue',Helvetica,Arial,sans-serif; font-size:15px; font-weight:500; line-height:1; text-decoration:none; text-align:center; border-radius:5px; white-space:nowrap;">View your order</a>
+                          </td>
+                        </tr>
+                      </table>
+                    </td>
+                    {% if shop.url %}
+                    <td class="btn-col" width="50%" valign="middle" style="width:50%; padding:0 0 0 6px;">
+                      <table class="btn-table" role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="border-collapse:separate;">
+                        <tr>
+                          <td class="btn btn--secondary" align="center" style="border-radius:5px;">
+                            <a href="{{ shop.url }}?utm_source=shopify&utm_medium=email&utm_campaign=order_edited&utm_content=visit_store" class="btn__link" target="_blank" style="display:block; padding:16px 16px; border:1.5px solid #EAEAEA; background-color:transparent; color:#231F20; font-family:'Inter Tight','Helvetica Neue',Helvetica,Arial,sans-serif; font-size:15px; font-weight:500; line-height:1; text-decoration:none; text-align:center; border-radius:5px; white-space:nowrap;">Visit our store</a>
+                          </td>
+                        </tr>
+                      </table>
+                    </td>
+                    {% endif %}
+                  </tr>
+                </table>
+
+            {% else %}
+              {% if shop.url %}
+                <table class="btn-table" role="presentation" cellpadding="0" cellspacing="0" border="0" align="center" style="margin:0 auto;">
+                  <tr>
+                    <td class="btn btn--primary" align="center" bgcolor="#231F20" style="background-color:#231F20; border-radius:5px;">
+                      <a href="{{ shop.url }}?utm_source=shopify&utm_medium=email&utm_campaign=order_edited&utm_content=visit_store" class="btn__link button__text" target="_blank" style="display:block; padding:16px 28px; font-family:'Inter Tight','Helvetica Neue',Helvetica,Arial,sans-serif; font-size:15px; font-weight:500; line-height:1; color:#FFFFFF; text-decoration:none; text-align:center; border-radius:5px; white-space:nowrap;">Visit our store</a>
+                    </td>
+                  </tr>
+                </table>
+              {% endif %}
+            {% endif %}
+              </td>
+            </tr>
+            {% endif %}
+
+            <tr><td height="10" style="height:10px; font-size:0; line-height:0;">&nbsp;</td></tr>
+
+            <!-- ===================== FOOTER ===================== -->
+            <tr>
+              <td class="point-card card-pad footer__cell" bgcolor="#EAEAEA" align="center" style="background-color:#EAEAEA; border-radius:10px; padding:36px 32px; text-align:center;">
+                <p style="margin:0 0 12px; font-family:'Inter Tight','Helvetica Neue',Helvetica,Arial,sans-serif; font-size:13px; font-weight:400; line-height:1.6; color:#5C5C5C; text-align:center;">Follow us on</p>
+                <table role="presentation" cellpadding="0" cellspacing="0" border="0" align="center" style="margin:0 auto;">
+                  <tr>
+                    <td style="padding:0 6px; line-height:0;"><a class="social-link" href="https://www.instagram.com/thepoint.ng/" target="_blank" title="Instagram" style="display:inline-block; line-height:0; background-color:transparent; text-decoration:none; border:0;"><img src="https://stratus.campaign-image.com/images/179210811586213_17920883495478_instagram-_zc_v1_13_1686244000000325210.png" width="32" height="32" alt="Instagram" style="display:block; width:32px; height:32px; border:0;"></a></td>
+                    <td style="padding:0 6px; line-height:0;"><a class="social-link" href="https://www.tiktok.com/@thepoint.ng/" target="_blank" title="TikTok" style="display:inline-block; line-height:0; background-color:transparent; text-decoration:none; border:0;"><img src="https://stratus.campaign-image.com/images/179210811591214_17920883504139_tiktok--v1_zc_v1_14_1686244000000325210.png" width="32" height="32" alt="TikTok" style="display:block; width:32px; height:32px; border:0;"></a></td>
+                    <td style="padding:0 6px; line-height:0;"><a class="social-link" href="https://x.com/thepointapp/" target="_blank" title="X" style="display:inline-block; line-height:0; background-color:transparent; text-decoration:none; border:0;"><img src="https://stratus.campaign-image.com/images/179210811596215_179208835136010_twitterx-_zc_v1_15_1686244000000325210.png" width="32" height="32" alt="X" style="display:block; width:32px; height:32px; border:0;"></a></td>
+                    <td style="padding:0 6px; line-height:0;"><a class="social-link" href="https://wa.me/message/O5TJDXL75ERAP1" target="_blank" title="WhatsApp" style="display:inline-block; line-height:0; background-color:transparent; text-decoration:none; border:0;"><img src="https://stratus.campaign-image.com/images/179210811601316_179208835219711_whatsapp-_zc_v1_16_1686244000000325210.png" width="32" height="32" alt="WhatsApp" style="display:block; width:32px; height:32px; border:0;"></a></td>
+                  </tr>
+                </table>
+                <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+                  <tr><td height="24" style="height:24px; border-bottom:1px solid #9E9E9E; font-size:0; line-height:0;">&nbsp;</td></tr>
+                </table>
+                <p style="margin:24px 0 3px; font-family:'Cabinet Grotesk','Helvetica Neue',Helvetica,Arial,sans-serif; font-size:17px; font-weight:500; line-height:1.3; color:#231F20; text-align:center;">Point</p>
+                <p style="margin:0; font-family:'Inter Tight','Helvetica Neue',Helvetica,Arial,sans-serif; font-size:13px; font-weight:400; line-height:1.6; color:#5C5C5C; text-align:center;">Cloud 7 Mall, Utako, Abuja, F.C.T. Nigeria<br><a class="footer-link" href="https://thepoint.ng?utm_source=shopify&utm_medium=email&utm_campaign=order_edited&utm_content=footer_link" target="_blank" style="font-size:13px; line-height:1.6; font-family:'Inter Tight','Helvetica Neue',Helvetica,Arial,sans-serif; font-weight:400; color:#231F20; text-decoration:underline; text-decoration-color:#5C5C5C; text-underline-offset:1px;">thepoint.ng</a></p>
+                <p class="disclaimer__subtext" style="margin:16px 0 0; font-family:'Inter Tight','Helvetica Neue',Helvetica,Arial,sans-serif; font-size:12px; font-weight:400; line-height:1.6; color:#5C5C5C; text-align:center;">If you have any questions, reply to this email or <a class="footer-link" href="https://wa.me/message/O5TJDXL75ERAP1" target="_blank" style="font-size:12px; line-height:1.6; font-family:'Inter Tight','Helvetica Neue',Helvetica,Arial,sans-serif; font-weight:400; color:#231F20; text-decoration:underline; text-decoration-color:#5C5C5C; text-underline-offset:1px;">chat with us</a>.<!-- shopify-shop-marketplace-footer --></p>
+              </td>
+            </tr>
+
+          </table>
+          <!--[if mso]></td></tr></table><![endif]-->
+
+<img src="{{ 'notifications/spacer.png' | shopify_asset_url }}" class="spacer" height="1" />
+
+        </td>
+      </tr>
+    </table>
+  </body>
+</html>

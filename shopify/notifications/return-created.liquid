@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office">
+  <head>
+  <title>{{ email_title }}</title>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="x-apple-disable-message-reformatting">
+  <meta name="color-scheme" content="light only">
+  <meta name="supported-color-schemes" content="light">
+  <link rel="stylesheet" type="text/css" href="/assets/notifications/styles.css">
+
+  <!--[if !mso]><!-->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500&display=swap" rel="stylesheet" type="text/css">
+  <link href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@400,500,700,800&display=swap" rel="stylesheet" type="text/css">
+  <!--<![endif]-->
+
+  <!--[if mso]>
+  <noscript><xml><o:OfficeDocumentSettings><o:PixelsPerInch>96</o:PixelsPerInch></o:OfficeDocumentSettings></xml></noscript>
+  <style>
+    body, table, td, p, a, span, h1, h2, h3, h4 { font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif !important; }
+  </style>
+  <![endif]-->
+
+<style>
+  /* ---------- Reset ---------- */
+  body, table, td, p, a, span { -webkit-text-size-adjust: 100%; -ms-text-size-adjust: 100%; }
+  body { margin: 0 !important; padding: 0 !important; width: 100% !important; background-color: #FFFFFF; }
+  table, td { mso-table-lspace: 0pt; mso-table-rspace: 0pt; }
+  img { border: 0; outline: none; text-decoration: none; -ms-interpolation-mode: bicubic; }
+  a[x-apple-data-detectors] { color: inherit !important; text-decoration: none !important; }
+
+  /* ---------- Links ---------- */
+  a, a:visited { color: #231F20; text-decoration: underline; text-decoration-color: #5C5C5C; text-underline-offset: 3px; }
+  a:hover, a:active { color: #00AEEF !important; text-decoration-color: #00AEEF !important; }
+
+  /* ---------- Type ---------- */
+  .point-card, .point-card p, .point-card td, .point-card span {
+    font-family: 'Inter Tight', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    font-weight: 400;
+  }
+  .point-card strong, .point-card b { font-weight: 500; }
+  .point-card h1, .point-card h2, .point-card h3, .point-card h4 {
+    font-family: 'Cabinet Grotesk', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    color: #231F20;
+  }
+
+  /* ---------- Message card ---------- */
+  .email-body p { margin: 0 0 12px; font-size: 16px; font-weight: 400; line-height: 1.6; color: #4A3D3B; }
+  .email-body b { color: #231F20; font-weight: 500; }
+  .email-body .estimated_delivery__title { display: block; margin: 16px 0 8px; font-family: 'Inter Tight', 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size: 11px; font-weight: 500; line-height: 1.4; letter-spacing: 0.08em; text-transform: uppercase; color: #5C5C5C; }
+
+  /* ---------- Order list (Shopify classes) ---------- */
+  .point-card .order-list__item__cell,
+  .point-card .order-list__parent_item__cell { padding-top: 16px; padding-bottom: 16px; }
+  .point-card .order-list__product-image { border-radius: 10px !important; border: 1px solid #9E9E9E !important; }
+  .point-card .order-list__no-image-cell { border-radius: 10px !important; background-color: #FFFFFF !important; }
+  .point-card .order-list__item-title { font-size: 15px; font-weight: 500; line-height: 1.4; color: #231F20; }
+  .point-card .order-list__item-variant,
+  .point-card .order-list__item-property,
+  .point-card .order-list__unit-price { font-size: 13px; font-weight: 400; line-height: 1.5; color: #5C5C5C; }
+  .point-card .order-list__item-price { margin: 0; font-size: 15px; font-weight: 500; color: #231F20; text-align: right; }
+  .point-card .order-list__item-original-price { font-size: 13px; font-weight: 400; color: #5C5C5C; }
+  .point-card .order-list__item-refunded { font-size: 12px; font-weight: 500; color: #00AEEF; }
+  .point-card .order-list__item-discount-allocation,
+  .point-card .subtotal-line__discount { font-size: 12px; font-weight: 400; color: #5C5C5C; }
+  .point-card .order-list__delivery-method-type { margin: 20px 0 4px; font-family: 'Cabinet Grotesk', 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size: 15px; font-weight: 400; color: #231F20; }
+  .point-card .order-list__estimated-delivery { margin: 0 0 4px; font-size: 13px; font-weight: 400; color: #5C5C5C; }
+  .point-card .order-list__delivery-method-type-separator { border: 0; border-top: 1px solid #9E9E9E; margin: 20px 0; }
+
+  /* ---------- Payment summary (Shopify classes) ---------- */
+  .point-card .subtotal-line__title p { margin: 0; padding: 6px 0; font-size: 14px; font-weight: 400; line-height: 1.5; color: #5C5C5C; }
+  .point-card .subtotal-line__value { font-size: 14px; font-weight: 400; color: #231F20; text-align: right; }
+  .point-card .subtotal-line__value strong { font-weight: 500; }
+  .point-card .subtotal-table--total { margin-top: 12px; border-top: 1px solid #9E9E9E; }
+  .point-card .subtotal-table--total .subtotal-line__title p { padding-top: 16px; }
+  .point-card .subtotal-table--total .subtotal-line__title span { font-size: 16px; font-weight: 500; color: #231F20; }
+  .point-card .subtotal-table--total .subtotal-line__value strong { font-family: 'Cabinet Grotesk', 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size: 20px; font-weight: 500; color: #231F20; }
+  .point-card .total-discount { font-size: 13px; font-weight: 400; color: #5C5C5C; }
+  .point-card .total-discount--amount { font-weight: 500; color: #231F20; }
+  .point-card .subtotal-table__line { border-top: 1px solid #9E9E9E; }
+
+  /* ---------- Customer info (Shopify classes) ---------- */
+  .point-card .customer-info__item { width: 50%; padding: 0 16px 20px 0; vertical-align: top; font-size: 14px; font-weight: 400; line-height: 1.6; color: #231F20; }
+  .point-card .customer-info__item h4 { margin: 0 0 8px; font-family: 'Inter Tight', 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size: 11px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: #5C5C5C; }
+  .point-card .customer-info__item p { margin: 0; font-size: 14px; font-weight: 400; line-height: 1.6; color: #231F20; }
+  .point-card .customer-info__item-credit { vertical-align: middle; margin-right: 6px; }
+
+  /* ---------- Template extras ---------- */
+  .point-card .order-list__item-update-status { font-size: 12px; font-weight: 500; color: #00AEEF; }
+  .point-card .tracking-numbers a { color: #231F20; }
+  .point-card .return-instructions ol { margin: 10px 0 0; padding-left: 20px; }
+  .point-card .return-instructions li { margin: 0 0 6px; font-size: 14px; line-height: 1.6; color: #4A3D3B; }
+
+  /* ---------- Buttons ---------- */
+  .btn--primary:hover { background-color: #00AEEF !important; }
+  .btn--primary:hover .btn__link { background-color: #00AEEF !important; border-color: #00AEEF !important; color: #FFFFFF !important; }
+  .btn--secondary:hover .btn__link { background-color: transparent !important; border-color: transparent !important; color: #00AEEF !important; }
+  .btn__link:hover { text-decoration: none !important; }
+  .shop-app-link:hover { background-color: #4524C9 !important; color: #FFFFFF !important; }
+
+  /* ---------- Footer ---------- */
+  .social-link, .social-link:hover, .social-link:focus, .social-link:active { background: transparent !important; border: 0 !important; outline: none !important; text-decoration: none !important; opacity: 1 !important; }
+  .social-link img, .social-link:hover img { opacity: 1 !important; filter: none !important; }
+  .footer-link:hover { color: #00AEEF !important; text-decoration-color: #00AEEF !important; }
+
+  /* ---------- Mobile ---------- */
+  @media only screen and (max-width: 620px) {
+    .point-outer { padding: 16px 10px !important; }
+    .card-pad { padding: 24px 20px !important; }
+    .hero-title { font-size: 26px !important; }
+    .btn__link { font-size: 14px !important; padding-left: 8px !important; padding-right: 8px !important; }
+    .point-card .customer-info__item { display: block !important; width: 100% !important; padding-right: 0 !important; }
+    .logo-desktop { display: none !important; }
+    .logo-mobile { display: block !important; max-height: none !important; overflow: visible !important; }
+  }
+</style>
+</head>
+
+  <body style="margin:0; padding:0; background-color:#FFFFFF;">
+    <!-- Preheader (hidden) -->
+    <div style="display:none; max-height:0; overflow:hidden; mso-hide:all; font-size:1px; line-height:1px; color:#FFFFFF; opacity:0;">{{ email_title | strip }} Order {{ order.name }}</div>
+
+    <table class="point-body" role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#FFFFFF" style="background-color:#FFFFFF; width:100%;">
+      <tr>
+        <td class="point-outer" align="center" style="padding:32px 12px;">
+          <!--[if mso]><table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" align="center"><tr><td><![endif]-->
+          <table class="point-wrapper" role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:600px; width:100%;">
+
+            <!-- ===================== HEADER ===================== -->
+            <tr>
+              <td class="point-card card-pad" bgcolor="#EAEAEA" style="background-color:#EAEAEA; border-radius:10px; padding:24px 32px;">
+                <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+                  <!-- Logo: fills the card width -->
+                  <tr>
+                    <td style="padding:0; line-height:0;">
+                      {%- if shop.email_logo_url %}
+                        <!-- Desktop logo (Content → Files) -->
+                        <img class="logo-desktop" src="https://cdn.shopify.com/s/files/1/0795/4241/9685/files/logo-desktop.png?v=1790125927" alt="{{ shop.name }}" width="536" style="display:block; width:100%; max-width:100%; height:auto; border:0;">
+
+                        <!-- Mobile logo (Content → Files) -->
+                        <!--[if !mso]><!-->
+                        <div class="logo-mobile" style="display:none; max-height:0; overflow:hidden; mso-hide:all;">
+                          <img src="https://cdn.shopify.com/s/files/1/0795/4241/9685/files/logo-mobile.png?v=1790167001" alt="{{ shop.name }}" width="536" style="display:block; width:100%; max-width:100%; height:auto; border:0;">
+                        </div>
+                        <!--<![endif]-->
+                      {%- else %}
+                        <h1 class="shop-name__text" style="margin:0; font-family:'Cabinet Grotesk','Helvetica Neue',Helvetica,Arial,sans-serif; font-size:24px; font-weight:800; line-height:1.2; color:#231F20;">
+                          <a href="{{ shop.url }}?utm_source=shopify&utm_medium=email&utm_campaign=return_created&utm_content=header_logo" style="color:#231F20; text-decoration:none;">{{ shop.name }}</a>
+                        </h1>
+                      {%- endif %}
+                    </td>
+                  </tr>
+                  <!-- Order number: own row, right-aligned -->
+                  <tr>
+                    <td align="right" style="padding:16px 0 0; text-align:right;">
+                      <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="display:inline-table; margin:0; border-collapse:separate;">
+                        <tr>
+                          <td style="padding:0; line-height:1;">
+                            <span class="order-number__text" style="font-family:'Inter Tight','Helvetica Neue',Helvetica,Arial,sans-serif; font-size:18px; font-weight:500; line-height:1; color:#231F20; white-space:nowrap;">Order {{ order.name }}</span>
+                          </td>
+                        </tr>
+                        {%- if po_number %}
+                          <tr>
+                            <td align="right" style="padding:6px 0 0; text-align:right; line-height:1;">
+                              <span class="po-number__text" style="font-family:'Inter Tight','Helvetica Neue',Helvetica,Arial,sans-serif; font-size:12px; font-weight:400; line-height:1; color:#5C5C5C;">PO number #{{ po_number }}</span>
+                            </td>
+                          </tr>
+                        {%- endif %}
+                      </table>
+                    </td>
+                  </tr>
+                </table>
+              </td>
+            </tr>
+
+          {% for return_delivery in return.deliveries %}
+            {% if return_delivery.type == 'shopify_label' %}
+            <tr><td height="10" style="height:10px; font-size:0; line-height:0;">&nbsp;</td></tr>
+
+            <!-- ===================== MESSAGE ===================== -->
+            <tr>
+              <td class="point-card card-pad" bgcolor="#EAEAEA" style="background-color:#EAEAEA; border-radius:10px; padding:40px 32px;">
+                <h2 class="hero-title" style="margin:0 0 16px; font-family:'Cabinet Grotesk','Helvetica Neue',Helvetica,Arial,sans-serif; font-size:30px; font-weight:600; line-height:1.2; letter-spacing:0; color:#231F20;">Your return shipping label is ready</h2>
+                <div class="email-body" style="font-weight:400; font-family:'Inter Tight','Helvetica Neue',Helvetica,Arial,sans-serif; font-size:16px; line-height:1.6; color:#4A3D3B;">
+              <p class="return-creation__subtitle">Print your return shipping label and attach it to the package containing your return items</p>
+                </div>
+              </td>
+            </tr>
+
+            <tr><td height="10" style="height:10px; font-size:0; line-height:0;">&nbsp;</td></tr>
+
+            <!-- ===================== INSTRUCTIONS ===================== -->
+            <tr>
+              <td class="point-card card-pad" bgcolor="#EAEAEA" style="background-color:#EAEAEA; border-radius:10px; padding:32px;">
+                <h3 style="margin:0 0 4px; font-family:'Cabinet Grotesk','Helvetica Neue',Helvetica,Arial,sans-serif; font-size:22px; font-weight:500; line-height:1.3; color:#231F20;">Instructions</h3>
+              <div class="return-label-beta__instructions return-instructions">
+                <ol>
+                  <li>Pack the items you're returning, in their original packaging with all accessories, cables and manuals.</li>
+                  {% if return.checkout_payment_collection_url %}
+                    <li>Pay the remaining amount on your order.</li>
+                  {% endif %}
+                  <li>Seal the package securely.</li>
+                  <li>
+                    {% if return_delivery.carrier_name %}
+                      Hand the package to the {{ return_delivery.carrier_name }} and keep any receipt they give you.
+                    {% else %}
+                      Hand the package to the courier and keep any receipt they give you.
+                    {% endif %}
+                  </li>
+                  {% if return_delivery.tracking_number %}
+                    <li>Track your return to make sure we get it.</li>
+                  {% endif %}
+                </ol>
+              </div>
+              {% if return_delivery.tracking_number %}
+                <p class="return-approved__tracking-number" style="margin:12px 0 0; font-size:14px; line-height:1.6; color:#4A3D3B;">
+                  {% if return_delivery.carrier_name %}
+                      {{ return_delivery.carrier_name }} tracking number: <a target="_blank" href="{{ return_delivery.tracking_url }}">{{ return_delivery.tracking_number }}</a>
+                  {% else %}
+                      Tracking number: <a target="_blank" href="{{ return_delivery.tracking_url }}">{{ return_delivery.tracking_number }}</a>
+                  {% endif %}
+                </p>
+              {% endif %}
+
+              </td>
+            </tr>
+
+            <tr><td height="10" style="height:10px; font-size:0; line-height:0;">&nbsp;</td></tr>
+
+            <!-- ===================== ACTIONS ===================== -->
+            <tr>
+              <td class="point-card card-pad" bgcolor="#EAEAEA" align="center" style="background-color:#EAEAEA; border-radius:10px; padding:32px; text-align:center;">
+              {% capture url_primary %}{{ return_delivery.return_label.public_file_url }}{% endcapture %}
+{% capture text_primary %}Print return label{% endcapture %}
+{% capture url_secondary %}{{ return.checkout_payment_collection_url }}{% endcapture %}
+{% capture text_secondary %}Pay now{% endcapture %}
+                <table class="row actions" role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+                  <tr>
+                    <td class="actions__cell" align="center" style="text-align:center;">
+      {% if url_primary != blank or url_secondary != blank %}
+                <table class="btn-row" role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%; border-collapse:separate;">
+                  <tr>
+        {% if url_primary != blank %}
+                    <td class="btn-col" valign="middle">
+                      <table class="btn-table" role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="border-collapse:separate;">
+                        <tr>
+                          <td class="btn btn--primary" align="center" bgcolor="#231F20" style="background-color:#231F20; border-radius:5px;">
+                            <a href="{{ url_primary }}" class="btn__link button__text" target="_blank" style="display:block; padding:16px 16px; border:1.5px solid transparent; color:#FFFFFF; font-family:'Inter Tight','Helvetica Neue',Helvetica,Arial,sans-serif; font-size:15px; font-weight:500; line-height:1; text-decoration:none; text-align:center; border-radius:5px; white-space:nowrap;">{{ text_primary }}</a>
+                          </td>
+                        </tr>
+                      </table>
+                    </td>
+        {% endif %}
+        {% if url_primary != blank and url_secondary != blank %}
+                    <td class="btn-gap" width="12" style="width:12px; font-size:0; line-height:0;">&nbsp;</td>
+        {% endif %}
+        {% if url_secondary != blank %}
+                    <td class="btn-col" valign="middle">
+                      <table class="btn-table" role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="border-collapse:separate;">
+                        <tr>
+                          <td class="btn btn--secondary" align="center" style="border-radius:5px;">
+                            <a href="{{ url_secondary }}" class="btn__link" target="_blank" style="display:block; padding:16px 16px; border:1.5px solid #EAEAEA; background-color:transparent; color:#231F20; font-family:'Inter Tight','Helvetica Neue',Helvetica,Arial,sans-serif; font-size:15px; font-weight:500; line-height:1; text-decoration:none; text-align:center; border-radius:5px; white-space:nowrap;">{{ text_secondary }}</a>
+                          </td>
+                        </tr>
+                      </table>
+                    </td>
+        {% endif %}
+                  </tr>
+                </table>
+                <p class="link__cell" style="margin:16px 0 0; font-family:'Inter Tight','Helvetica Neue',Helvetica,Arial,sans-serif; font-size:14px; font-weight:400; line-height:1.5; color:#5C5C5C; text-align:center;">or <a target="_blank" href="{{ order.order_status_url }}">View your order</a></p>
+      {% else %}
+                <table class="btn-table" role="presentation" cellpadding="0" cellspacing="0" border="0" align="center" style="margin:0 auto;">
+                  <tr>
+                    <td class="btn btn--primary" align="center" bgcolor="#231F20" style="background-color:#231F20; border-radius:5px;">
+                      <a href="{{ order.order_status_url }}" class="btn__link button__text" target="_blank" style="display:block; padding:16px 28px; font-family:'Inter Tight','Helvetica Neue',Helvetica,Arial,sans-serif; font-size:15px; font-weight:500; line-height:1; color:#FFFFFF; text-decoration:none; text-align:center; border-radius:5px; white-space:nowrap;">View your order</a>
+                    </td>
+                  </tr>
+                </table>
+      {% endif %}
+                    </td>
+                  </tr>
+                </table>
+
+              </td>
+            </tr>
+            {% elsif return_delivery.type == 'manual' %}
+            <tr><td height="10" style="height:10px; font-size:0; line-height:0;">&nbsp;</td></tr>
+
+            <!-- ===================== MESSAGE ===================== -->
+            <tr>
+              <td class="point-card card-pad" bgcolor="#EAEAEA" style="background-color:#EAEAEA; border-radius:10px; padding:40px 32px;">
+                <h2 class="hero-title" style="margin:0 0 16px; font-family:'Cabinet Grotesk','Helvetica Neue',Helvetica,Arial,sans-serif; font-size:30px; font-weight:600; line-height:1.2; letter-spacing:0; color:#231F20;">Complete your return</h2>
+                <div class="email-body" style="font-weight:400; font-family:'Inter Tight','Helvetica Neue',Helvetica,Arial,sans-serif; font-size:16px; line-height:1.6; color:#4A3D3B;">
+              <p class="return-creation__subtitle">
+                Our courier will pick up your return and bring the return label with them. All you need to do is pack your items and have them ready.
+              </p>
+                </div>
+              </td>
+            </tr>
+
+            <tr><td height="10" style="height:10px; font-size:0; line-height:0;">&nbsp;</td></tr>
+
+            <!-- ===================== INSTRUCTIONS ===================== -->
+            <tr>
+              <td class="point-card card-pad" bgcolor="#EAEAEA" style="background-color:#EAEAEA; border-radius:10px; padding:32px;">
+                <h3 style="margin:0 0 4px; font-family:'Cabinet Grotesk','Helvetica Neue',Helvetica,Arial,sans-serif; font-size:22px; font-weight:500; line-height:1.3; color:#231F20;">Instructions</h3>
+              <div class="return-label-beta__instructions return-instructions">
+                <ol>
+                  <li>Pack the items you're returning, in their original packaging with all accessories, cables and manuals.</li>
+                  {% if return.checkout_payment_collection_url %}
+                    <li>Pay the remaining amount on your order.</li>
+                  {% endif %}
+                  <li>Seal the package securely.</li>
+                  <li>
+                    {% if return_delivery.carrier_name %}
+                      Hand the package to the {{ return_delivery.carrier_name }} and keep any receipt they give you.
+                    {% else %}
+                      Hand the package to the courier and keep any receipt they give you.
+                    {% endif %}
+                  </li>
+                  {% if return_delivery.tracking_number %}
+                    <li>Track your return to make sure we get it.</li>
+                  {% endif %}
+                </ol>
+              </div>
+              {% if return_delivery.tracking_number %}
+                <p class="return-approved__tracking-number" style="margin:12px 0 0; font-size:14px; line-height:1.6; color:#4A3D3B;">
+                  {% if return_delivery.carrier_name %}
+                      {{ return_delivery.carrier_name }} tracking number: <a target="_blank" href="{{ return_delivery.tracking_url }}">{{ return_delivery.tracking_number }}</a>
+                  {% else %}
+                      Tracking number: <a target="_blank" href="{{ return_delivery.tracking_url }}">{{ return_delivery.tracking_number }}</a>
+                  {% endif %}
+                </p>
+              {% endif %}
+
+              </td>
+            </tr>
+
+            <tr><td height="10" style="height:10px; font-size:0; line-height:0;">&nbsp;</td></tr>
+
+            <!-- ===================== ACTIONS ===================== -->
+            <tr>
+              <td class="point-card card-pad" bgcolor="#EAEAEA" align="center" style="background-color:#EAEAEA; border-radius:10px; padding:32px; text-align:center;">
+              {% capture url_primary %}{{ return.checkout_payment_collection_url }}{% endcapture %}
+{% capture text_primary %}Pay now{% endcapture %}
+{% capture url_secondary %}{% endcapture %}
+{% capture text_secondary %}{% endcapture %}
+                <table class="row actions" role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+                  <tr>
+                    <td class="actions__cell" align="center" style="text-align:center;">
+      {% if url_primary != blank or url_secondary != blank %}
+                <table class="btn-row" role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%; border-collapse:separate;">
+                  <tr>
+        {% if url_primary != blank %}
+                    <td class="btn-col" valign="middle">
+                      <table class="btn-table" role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="border-collapse:separate;">
+                        <tr>
+                          <td class="btn btn--primary" align="center" bgcolor="#231F20" style="background-color:#231F20; border-radius:5px;">
+                            <a href="{{ url_primary }}" class="btn__link button__text" target="_blank" style="display:block; padding:16px 16px; border:1.5px solid transparent; color:#FFFFFF; font-family:'Inter Tight','Helvetica Neue',Helvetica,Arial,sans-serif; font-size:15px; font-weight:500; line-height:1; text-decoration:none; text-align:center; border-radius:5px; white-space:nowrap;">{{ text_primary }}</a>
+                          </td>
+                        </tr>
+                      </table>
+                    </td>
+        {% endif %}
+        {% if url_primary != blank and url_secondary != blank %}
+                    <td class="btn-gap" width="12" style="width:12px; font-size:0; line-height:0;">&nbsp;</td>
+        {% endif %}
+        {% if url_secondary != blank %}
+                    <td class="btn-col" valign="middle">
+                      <table class="btn-table" role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="border-collapse:separate;">
+                        <tr>
+                          <td class="btn btn--secondary" align="center" style="border-radius:5px;">
+                            <a href="{{ url_secondary }}" class="btn__link" target="_blank" style="display:block; padding:16px 16px; border:1.5px solid #EAEAEA; background-color:transparent; color:#231F20; font-family:'Inter Tight','Helvetica Neue',Helvetica,Arial,sans-serif; font-size:15px; font-weight:500; line-height:1; text-decoration:none; text-align:center; border-radius:5px; white-space:nowrap;">{{ text_secondary }}</a>
+                          </td>
+                        </tr>
+                      </table>
+                    </td>
+        {% endif %}
+                  </tr>
+                </table>
+                <p class="link__cell" style="margin:16px 0 0; font-family:'Inter Tight','Helvetica Neue',Helvetica,Arial,sans-serif; font-size:14px; font-weight:400; line-height:1.5; color:#5C5C5C; text-align:center;">or <a target="_blank" href="{{ order.order_status_url }}">View your order</a></p>
+      {% else %}
+                <table class="btn-table" role="presentation" cellpadding="0" cellspacing="0" border="0" align="center" style="margin:0 auto;">
+                  <tr>
+                    <td class="btn btn--primary" align="center" bgcolor="#231F20" style="background-color:#231F20; border-radius:5px;">
+                      <a href="{{ order.order_status_url }}" class="btn__link button__text" target="_blank" style="display:block; padding:16px 28px; font-family:'Inter Tight','Helvetica Neue',Helvetica,Arial,sans-serif; font-size:15px; font-weight:500; line-height:1; color:#FFFFFF; text-decoration:none; text-align:center; border-radius:5px; white-space:nowrap;">View your order</a>
+                    </td>
+                  </tr>
+                </table>
+      {% endif %}
+                    </td>
+                  </tr>
+                </table>
+
+              </td>
+            </tr>
+            {% endif %}
+          {% endfor %}
+
+        {% if return.line_items.size > 0 %}
+            <tr><td height="10" style="height:10px; font-size:0; line-height:0;">&nbsp;</td></tr>
+
+            <!-- ===================== ITEMS TO RETURN ===================== -->
+            <tr>
+              <td class="point-card card-pad" bgcolor="#EAEAEA" style="background-color:#EAEAEA; border-radius:10px; padding:32px;">
+                <h3 style="margin:0 0 8px; font-family:'Cabinet Grotesk','Helvetica Neue',Helvetica,Arial,sans-serif; font-size:22px; font-weight:500; line-height:1.3; color:#231F20;">Items to return</h3>
+<table class="row">
+  {% for line_item in return.line_items %}
+  <tr class="order-list__item">
+    <td class="order-list__item__cell">
+      <table>
+        <td>
+          {% if line_item.image %}
+            <img src="{{ line_item | img_url: 'compact_cropped' }}" align="left" width="60" height="60" class="order-list__product-image"/>
+          {% endif %}
+        </td>
+        <td class="order-list__product-description-cell">
+          {% assign line_display = line_item.quantity  %}
+
+          <span class="order-list__item-title">{{ line_item.title_without_variant }}&nbsp;&times;&nbsp;{{ line_display }}</span><br/>
+
+          {% if line_item.variant and line_item.variant.title != 'Default Title' %}
+            <span class="order-list__item-variant">{{ line_item.variant.title }}</span><br/>
+          {% endif %}
+
+          {% for group in line_item.groups %}
+            {% if group.deliverable? %}
+              <span class="order-list__item-variant">For: {{ group.display_title }}</span>
+            {% else %}
+              <span class="order-list__item-variant">Part of: {{ group.display_title }}</span>
+            {% endif %}
+            <br/>
+          {% endfor %}
+
+          {% if line_item.discount_allocations %}
+            {% for discount_allocation in line_item.discount_allocations %}
+              {% if discount_allocation.amount > 0 %}
+              <p>
+                <span class="order-list__item-discount-allocation">
+                  <img src="{{ 'notifications/discounttag.png' | shopify_asset_url }}" width="18" height="18" class="discount-tag-icon" />
+                  <span>
+                    {{ discount_allocation.discount_application.title | upcase }}
+                    (-{{ discount_allocation.amount | money }})
+                  </span>
+                </span>
+              </p>
+              {% endif %}
+            {% endfor %}
+          {% endif %}
+        </td>
+
+        <td class="order-list__price-cell">
+          {% if line_item.original_line_price != line_item.final_line_price %}
+            <del class="order-list__item-original-price">{{ line_item.original_line_price | money }}</del>
+          {% endif %}
+          <p class="order-list__item-price">
+            {% if line_item.final_line_price > 0 %}
+              {% capture final_line_price %}
+                  -{{ line_item.final_line_price | money }}
+              {% endcapture %}
+              {{ final_line_price }}
+              {% if line_item.unit_price_measurement %}
+  <div class="order-list__unit-price">
+    {{- line_item.unit_price | unit_price_with_measurement: line_item.unit_price_measurement -}}
+  </div>
+{% endif %}
+            {% else %}
+              Free
+            {% endif %}
+          </p>
+        </td>
+      </table>
+    </td>
+  </tr>
+  {% endfor %}
+</table>
+
+              </td>
+            </tr>
+        {% endif %}
+
+        {% if return.exchange_line_items.size > 0 %}
+            <tr><td height="10" style="height:10px; font-size:0; line-height:0;">&nbsp;</td></tr>
+
+            <!-- ===================== ITEMS YOU'LL RECEIVE ===================== -->
+            <tr>
+              <td class="point-card card-pad" bgcolor="#EAEAEA" style="background-color:#EAEAEA; border-radius:10px; padding:32px;">
+                <h3 style="margin:0 0 8px; font-family:'Cabinet Grotesk','Helvetica Neue',Helvetica,Arial,sans-serif; font-size:22px; font-weight:500; line-height:1.3; color:#231F20;">Items you'll receive</h3>
+<table class="row">
+  {% for line_item in return.exchange_line_items %}
+  <tr class="order-list__item">
+    <td class="order-list__item__cell">
+      <table>
+        <td>
+          {% if line_item.image %}
+            <img src="{{ line_item | img_url: 'compact_cropped' }}" align="left" width="60" height="60" class="order-list__product-image"/>
+          {% endif %}
+        </td>
+        <td class="order-list__product-description-cell">
+          {% assign line_display = line_item.quantity  %}
+
+          <span class="order-list__item-title">{{ line_item.title_without_variant }}&nbsp;&times;&nbsp;{{ line_display }}</span><br/>
+
+          {% if line_item.variant and line_item.variant.title != 'Default Title' %}
+            <span class="order-list__item-variant">{{ line_item.variant.title }}</span><br/>
+          {% endif %}
+
+          {% for group in line_item.groups %}
+            {% if group.deliverable? %}
+              <span class="order-list__item-variant">For: {{ group.display_title }}</span>
+            {% else %}
+              <span class="order-list__item-variant">Part of: {{ group.display_title }}</span>
+            {% endif %}
+            <br/>
+          {% endfor %}
+
+          {% if line_item.discount_allocations %}
+            {% for discount_allocation in line_item.discount_allocations %}
+              {% if discount_allocation.amount > 0 %}
+              <p>
+                <span class="order-list__item-discount-allocation">
+                  <img src="{{ 'notifications/discounttag.png' | shopify_asset_url }}" width="18" height="18" class="discount-tag-icon" />
+                  <span>
+                    {{ discount_allocation.discount_application.title | upcase }}
+                    (-{{ discount_allocation.amount | money }})
+                  </span>
+                </span>
+              </p>
+              {% endif %}
+            {% endfor %}
+          {% endif %}
+        </td>
+
+        <td class="order-list__price-cell">
+          {% if line_item.original_line_price != line_item.final_line_price %}
+            <del class="order-list__item-original-price">{{ line_item.original_line_price | money }}</del>
+          {% endif %}
+          <p class="order-list__item-price">
+            {% if line_item.final_line_price > 0 %}
+              {% capture final_line_price %}
+                  {{ line_item.final_line_price | money }}
+              {% endcapture %}
+              {{ final_line_price }}
+              {% if line_item.unit_price_measurement %}
+  <div class="order-list__unit-price">
+    {{- line_item.unit_price | unit_price_with_measurement: line_item.unit_price_measurement -}}
+  </div>
+{% endif %}
+            {% else %}
+              Free
+            {% endif %}
+          </p>
+        </td>
+      </table>
+    </td>
+  </tr>
+  {% endfor %}
+</table>
+
+              </td>
+            </tr>
+        {% endif %}
+
+            <tr><td height="10" style="height:10px; font-size:0; line-height:0;">&nbsp;</td></tr>
+
+            <!-- ===================== SUMMARY ===================== -->
+            <tr>
+              <td class="point-card card-pad" bgcolor="#EAEAEA" style="background-color:#EAEAEA; border-radius:10px; padding:32px;">
+                <h3 style="margin:0 0 12px; font-family:'Cabinet Grotesk','Helvetica Neue',Helvetica,Arial,sans-serif; font-size:22px; font-weight:500; line-height:1.3; color:#231F20;">Return summary</h3>
+          <table class="row subtotal-lines" role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+  <tr>
+    <td>
+      <table class="row subtotal-table" width="100%">
+<tr class="subtotal-line">
+  <td class="subtotal-line__title"><p><span>{% if return.exchange_line_items.size > 0 %}Items (return and exchange){% else %}Items returned{% endif %}</span></p></td>
+  <td class="subtotal-line__value"><strong>{% if return.exchange_line_items.size > 0 %}{% if return.line_items_subtotal_price < 0 %}-{% endif %}{% endif %}{{ return.line_items_subtotal_price | abs | money }}</strong></td>
+</tr>
+        {% for fee in return.fees %}
+<tr class="subtotal-line">
+  <td class="subtotal-line__title"><p><span>{{ fee.title }}</span></p></td>
+  <td class="subtotal-line__value"><strong>{% if return.total_price <= 0 %}-{% endif %}{{ fee.subtotal | abs | money }}</strong></td>
+</tr>
+        {% endfor %}
+        {% if taxes_included == false and return.total_tax_price != 0 %}
+<tr class="subtotal-line">
+  <td class="subtotal-line__title"><p><span>Taxes</span></p></td>
+  <td class="subtotal-line__value"><strong>{{ return.total_tax_price | abs | money }}</strong></td>
+</tr>
+        {% endif %}
+      </table>
+      <table class="row subtotal-table subtotal-table--total" width="100%">
+        {% if return.total_price > 0 %}
+<tr class="subtotal-line">
+  <td class="subtotal-line__title"><p><span>Amount to pay</span></p></td>
+  <td class="subtotal-line__value"><strong>{{ return.total_price | money_with_currency }}</strong></td>
+</tr>
+        {% else %}
+<tr class="subtotal-line">
+  <td class="subtotal-line__title"><p><span>Estimated refund</span></p></td>
+  <td class="subtotal-line__value"><strong>{{ return.total_price | abs | money_with_currency }}</strong></td>
+</tr>
+        {% endif %}
+      </table>
+      <p style="margin:12px 0 0; font-family:'Inter Tight','Helvetica Neue',Helvetica,Arial,sans-serif; font-size:13px; font-weight:400; line-height:1.5; color:#5C5C5C;">If your shipping fee is being refunded too, it will be added when we process your refund. We'll email you the final amount once we've received and checked your items.</p>
+    </td>
+  </tr>
+</table>
+
+              </td>
+            </tr>
+
+            <tr><td height="10" style="height:10px; font-size:0; line-height:0;">&nbsp;</td></tr>
+
+            <!-- ===================== FOOTER ===================== -->
+            <tr>
+              <td class="point-card card-pad footer__cell" bgcolor="#EAEAEA" align="center" style="background-color:#EAEAEA; border-radius:10px; padding:36px 32px; text-align:center;">
+                <p style="margin:0 0 12px; font-family:'Inter Tight','Helvetica Neue',Helvetica,Arial,sans-serif; font-size:13px; font-weight:400; line-height:1.6; color:#5C5C5C; text-align:center;">Follow us on</p>
+                <table role="presentation" cellpadding="0" cellspacing="0" border="0" align="center" style="margin:0 auto;">
+                  <tr>
+                    <td style="padding:0 6px; line-height:0;"><a class="social-link" href="https://www.instagram.com/thepoint.ng/" target="_blank" title="Instagram" style="display:inline-block; line-height:0; background-color:transparent; text-decoration:none; border:0;"><img src="https://stratus.campaign-image.com/images/179210811586213_17920883495478_instagram-_zc_v1_13_1686244000000325210.png" width="32" height="32" alt="Instagram" style="display:block; width:32px; height:32px; border:0;"></a></td>
+                    <td style="padding:0 6px; line-height:0;"><a class="social-link" href="https://www.tiktok.com/@thepoint.ng/" target="_blank" title="TikTok" style="display:inline-block; line-height:0; background-color:transparent; text-decoration:none; border:0;"><img src="https://stratus.campaign-image.com/images/179210811591214_17920883504139_tiktok--v1_zc_v1_14_1686244000000325210.png" width="32" height="32" alt="TikTok" style="display:block; width:32px; height:32px; border:0;"></a></td>
+                    <td style="padding:0 6px; line-height:0;"><a class="social-link" href="https://x.com/thepointapp/" target="_blank" title="X" style="display:inline-block; line-height:0; background-color:transparent; text-decoration:none; border:0;"><img src="https://stratus.campaign-image.com/images/179210811596215_179208835136010_twitterx-_zc_v1_15_1686244000000325210.png" width="32" height="32" alt="X" style="display:block; width:32px; height:32px; border:0;"></a></td>
+                    <td style="padding:0 6px; line-height:0;"><a class="social-link" href="https://wa.me/message/O5TJDXL75ERAP1" target="_blank" title="WhatsApp" style="display:inline-block; line-height:0; background-color:transparent; text-decoration:none; border:0;"><img src="https://stratus.campaign-image.com/images/179210811601316_179208835219711_whatsapp-_zc_v1_16_1686244000000325210.png" width="32" height="32" alt="WhatsApp" style="display:block; width:32px; height:32px; border:0;"></a></td>
+                  </tr>
+                </table>
+                <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+                  <tr><td height="24" style="height:24px; border-bottom:1px solid #9E9E9E; font-size:0; line-height:0;">&nbsp;</td></tr>
+                </table>
+                <p style="margin:24px 0 3px; font-family:'Cabinet Grotesk','Helvetica Neue',Helvetica,Arial,sans-serif; font-size:17px; font-weight:500; line-height:1.3; color:#231F20; text-align:center;">Point</p>
+                <p style="margin:0; font-family:'Inter Tight','Helvetica Neue',Helvetica,Arial,sans-serif; font-size:13px; font-weight:400; line-height:1.6; color:#5C5C5C; text-align:center;">Cloud 7 Mall, Utako, Abuja, F.C.T. Nigeria<br><a class="footer-link" href="https://thepoint.ng?utm_source=shopify&utm_medium=email&utm_campaign=return_created&utm_content=footer_link" target="_blank" style="font-size:13px; line-height:1.6; font-family:'Inter Tight','Helvetica Neue',Helvetica,Arial,sans-serif; font-weight:400; color:#231F20; text-decoration:underline; text-decoration-color:#5C5C5C; text-underline-offset:1px;">thepoint.ng</a></p>
+                <p class="disclaimer__subtext" style="margin:16px 0 0; font-family:'Inter Tight','Helvetica Neue',Helvetica,Arial,sans-serif; font-size:12px; font-weight:400; line-height:1.6; color:#5C5C5C; text-align:center;">If you have any questions, reply to this email or <a class="footer-link" href="https://wa.me/message/O5TJDXL75ERAP1" target="_blank" style="font-size:12px; line-height:1.6; font-family:'Inter Tight','Helvetica Neue',Helvetica,Arial,sans-serif; font-weight:400; color:#231F20; text-decoration:underline; text-decoration-color:#5C5C5C; text-underline-offset:1px;">chat with us</a>.<!-- shopify-shop-marketplace-footer --></p>
+              </td>
+            </tr>
+
+          </table>
+          <!--[if mso]></td></tr></table><![endif]-->
+
+<img src="{{ 'notifications/spacer.png' | shopify_asset_url }}" class="spacer" height="1" />
+
+        </td>
+      </tr>
+    </table>
+  </body>
+</html>
