@@ -63,4 +63,4 @@ Paste into the campaign's HTML editor. Use single quotes for font names inside `
 | survey/2-survey-reminder | Survey reminder |
 
 ## Tracking (`tracking/`)
-`Point_UTM_Tracker.xlsx`: UTM links, Smart URLs, QR codes and the email link map.
+`Point_UTM_Tracker.xlsx`: live campaign links and Smart URLs, event and printed-card QR codes, the Shopify notification list, and a link map of every email (read from the code in this repository).
