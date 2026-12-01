@@ -2,7 +2,7 @@
 
 Every live email template for thepoint.ng, by platform. The code here should match what's pasted into each platform. When something changes, update it here first, then paste it into the platform.
 
-Last updated: 26 Nov 2026
+Last updated: 1 Dec 2026
 
 ## Shopify notifications (`shopify/notifications/`)
 Paste into Settings → Notifications → [notification] → Edit code. Liquid.
@@ -10,7 +10,8 @@ Paste into Settings → Notifications → [notification] → Edit code. Liquid.
 | File | Notification |
 |---|---|
 | order-confirmation | Order confirmation |
-| draft-order-invoice | Draft order invoice (bank transfer details) |
+| draft-order-invoice | Draft order invoice: individual orders, paid online at checkout |
+| draft-order-invoice-bank-transfer | Draft order invoice: bulk or high-value orders paid by bank transfer. Shopify has one draft order invoice template, so paste in whichever version fits the draft order before you send it |
 | order-invoice | Order invoice |
 | order-edited | Order edited |
 | order-canceled | Order canceled |
@@ -63,4 +64,4 @@ Paste into the campaign's HTML editor. Use single quotes for font names inside `
 | survey/2-survey-reminder | Survey reminder |
 
 ## Tracking (`tracking/`)
-`Point_UTM_Tracker.xlsx`: live campaign links and Smart URLs, event and printed-card QR codes, the Shopify notification list, and a link map of every email (read from the code in this repository).
+`Point_UTM_Tracker.xlsx`: live campaign links and Smart URLs, event and printed-card QR codes, the Shopify notification list, a link map of every email (read from the code in this repository), and the Redington co-op ad links.
