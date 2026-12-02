@@ -1,3 +1,15 @@
+{%- assign cc_keyword = 'Pickup at Collection Centre' -%}
+{%- assign is_collection_centre = false -%}
+{%- if shipping_method.title contains cc_keyword -%}{%- assign is_collection_centre = true -%}{%- endif -%}
+{%- for method in shipping_methods -%}
+  {%- if method.title contains cc_keyword -%}{%- assign is_collection_centre = true -%}{%- break -%}{%- endif -%}
+{%- endfor -%}
+{%- assign cc_name = attributes["Collection Centre"] -%}
+{%- if cc_name == blank -%}{%- assign cc_name = attributes["collection_centre"] -%}{%- endif -%}
+{%- if cc_name == blank -%}{%- assign cc_name = attributes["Collection Centre Name"] -%}{%- endif -%}
+{%- assign cc_address = attributes["Collection Centre Address"] -%}
+{%- if cc_address == blank -%}{%- assign cc_address = attributes["collection_centre_address"] -%}{%- endif -%}
+
 {% if fulfillment.item_count == item_count %} 
   {% capture email_title %}Your order has been delivered{% endcapture %}
   {% capture email_body %}Your order has been delivered. Track your shipment to see the delivery status.{% endcapture %}
@@ -16,6 +28,16 @@
   {% else %}
     {% capture email_title %}One item in your order has been delivered{% endcapture %}
     {% capture email_body %}One item in your order has been delivered. Track your shipment to see the delivery status.{% endcapture %}
+  {% endif %}
+{% endif %}
+
+{% if is_collection_centre %}
+  {% if fulfillment.item_count == item_count %}
+    {% capture email_title %}Your order is ready for pickup{% endcapture %}
+  {% elsif fulfillment.item_count > 1 %}
+    {% capture email_title %}Some items in your order are ready for pickup{% endcapture %}
+  {% else %}
+    {% capture email_title %}One item in your order is ready for pickup{% endcapture %}
   {% endif %}
 {% endif %}
 
@@ -202,6 +224,13 @@
             <tr>
               <td class="point-card card-pad" bgcolor="#EAEAEA" style="background-color:#EAEAEA; border-radius:10px; padding:40px 32px;">
                 <h2 class="hero-title" style="margin:0 0 16px; font-family:'Cabinet Grotesk','Helvetica Neue',Helvetica,Arial,sans-serif; font-size:30px; font-weight:600; line-height:1.2; letter-spacing:0; color:#231F20;">{{ email_title }}</h2>
+                {% if is_collection_centre %}
+                <p style="margin:0 0 16px; font-family:'Inter Tight','Helvetica Neue',Helvetica,Arial,sans-serif; font-size:16px; font-weight:400; line-height:1.6; color:#4A3D3B;">It has arrived at {% if cc_name != blank %}{{ cc_name }}{% else %}your selected collection centre{% endif %}. To collect it, bring a valid photo ID and the one-time passcode (OTP) the courier sends to your phone.</p>
+                {% if cc_name != blank %}
+                <p style="margin:0 0 16px; font-family:'Inter Tight','Helvetica Neue',Helvetica,Arial,sans-serif; font-size:16px; font-weight:400; line-height:1.6; color:#231F20;"><span style="display:block; margin:0 0 4px; font-size:11px; font-weight:500; letter-spacing:0.08em; text-transform:uppercase; color:#5C5C5C;">Collection centre</span>{{ cc_name }}{% if cc_address != blank %}<br>{{ cc_address }}{% endif %}</p>
+                {% endif %}
+                <p style="margin:0; font-family:'Inter Tight','Helvetica Neue',Helvetica,Arial,sans-serif; font-size:16px; font-weight:400; line-height:1.6; color:#4A3D3B;">Didn't get the OTP, or can't collect it? <a href="https://thepoint.ng/?openchat=1" target="_blank">Let us know.</a></p>
+                {% else %}
                 <table class="text-icon-container" role="presentation" cellpadding="0" cellspacing="0" border="0">
                   <tr class="text-icon-row">
                     <td class="text-icon" valign="middle" style="width:20px; padding:0 10px 0 0;"><img src="{{ 'notifications/question.png' | shopify_asset_url }}" class="text-icon__image" width="20" height="20" style="display:block; width:20px; height:20px; border:0;"></td>
@@ -210,6 +239,7 @@
                     </td>
                   </tr>
                 </table>
+                {% endif %}
             {% if fulfillment.tracking_numbers.size > 0 %}
             {% assign carrier_name = fulfillment.tracking_company %}
 {% if carrier_name == blank or carrier_name == 'Other' %}{% assign carrier_name = 'Courier' %}{% endif %}
