@@ -1,5 +1,10 @@
-{% capture email_title %}Your shipping status has been updated{% endcapture %}
-{% capture email_body %}The following items have been updated with new shipping information.{% endcapture %}
+{% if fulfillment.tracking_numbers.size > 0 %}
+  {% capture email_title %}Your order has shipped{% endcapture %}
+  {% capture email_body %}Your order is on its way. Use the tracking number below to follow your delivery.{% endcapture %}
+{% else %}
+  {% capture email_title %}Your shipping status has been updated{% endcapture %}
+  {% capture email_body %}The following items have been updated with new shipping information.{% endcapture %}
+{% endif %}
 
 <!DOCTYPE html>
 <html lang="en" xmlns="http://www.w3.org/1999/xhtml" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office">
@@ -186,7 +191,9 @@
                 <h2 class="hero-title" style="margin:0 0 16px; font-family:'Cabinet Grotesk','Helvetica Neue',Helvetica,Arial,sans-serif; font-size:30px; font-weight:600; line-height:1.2; letter-spacing:0; color:#231F20;">{{ email_title }}</h2>
                 <div class="email-body" style="font-weight:400; font-family:'Inter Tight','Helvetica Neue',Helvetica,Arial,sans-serif; font-size:16px; line-height:1.6; color:#4A3D3B;">
             <p>{{ email_body }}</p>
-            <p>{{ email_emphasis }}</p>
+            {% if fulfillment.estimated_delivery_at %}
+            <p><span class="estimated_delivery__title">Estimated delivery</span><strong>{{ fulfillment.estimated_delivery_at | date: format: 'date' }}</strong></p>
+            {% endif %}
                 </div>
             {% if fulfillment.tracking_numbers.size > 0 %}
             {% assign carrier_name = fulfillment.tracking_company %}
@@ -506,7 +513,7 @@
                       <table class="btn-table" role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="border-collapse:separate;">
                         <tr>
                           <td class="btn btn--primary" align="center" bgcolor="#231F20" style="background-color:#231F20; border-radius:5px;">
-                            <a href="{{ order_status_url }}" class="btn__link button__text" target="_blank" style="display:block; padding:16px 16px; border:1.5px solid transparent; color:#FFFFFF; font-family:'Inter Tight','Helvetica Neue',Helvetica,Arial,sans-serif; font-size:15px; font-weight:500; line-height:1; text-decoration:none; text-align:center; border-radius:5px; white-space:nowrap;">View your order</a>
+                            <a href="{% if fulfillment.tracking_url %}{{ fulfillment.tracking_url }}{% else %}{{ order_status_url }}{% endif %}" class="btn__link button__text" target="_blank" style="display:block; padding:16px 16px; border:1.5px solid transparent; color:#FFFFFF; font-family:'Inter Tight','Helvetica Neue',Helvetica,Arial,sans-serif; font-size:15px; font-weight:500; line-height:1; text-decoration:none; text-align:center; border-radius:5px; white-space:nowrap;">{% if fulfillment.tracking_url %}Track your shipment{% else %}View your order{% endif %}</a>
                           </td>
                         </tr>
                       </table>
