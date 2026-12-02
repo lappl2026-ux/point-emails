@@ -2,7 +2,7 @@
 <html lang="en" xmlns="http://www.w3.org/1999/xhtml" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:v="urn:schemas-microsoft-com:vml">  
   <head>    
     <title>
-      Your order is still waiting for you
+      Final delivery attempt
     </title>
     <meta charset="utf-8"/>
     <meta content="width=device-width, initial-scale=1" name="viewport"/>
@@ -66,7 +66,7 @@
   </head>
   <body style="margin:0; padding:0; background-color:#FFFFFF;">
     <div style="display:none; max-height:0; overflow:hidden; mso-hide:all; font-size:1px; line-height:1px; color:#FFFFFF; opacity:0;">
-      We still haven't been able to deliver your order. Send us another number.
+      The courier will make one last attempt on the next business day.
     </div>
     <table bgcolor="#FFFFFF" border="0" cellpadding="0" cellspacing="0" role="presentation" style="background-color:#FFFFFF; width:100%;" width="100%">      
       <tr>        
@@ -94,8 +94,8 @@
             </tr>
             <tr>
               <td align="center" bgcolor="#EAEAEA" class="pt-card pt-hero-card" style="background-color:#EAEAEA; border-radius:10px; padding:48px 90px; text-align:center;">
-                <h1 class="pt-h1" style="margin:0 0 20px; font-family:'Cabinet Grotesk','Helvetica Neue',Helvetica,Arial,sans-serif; font-size:44px; font-weight:600; line-height:1.15; color:#231F20; text-align:center;">Your order is still waiting.</h1>
-                <p style="margin:0 auto; max-width:600px; font-family:'Inter Tight','Helvetica Neue',Helvetica,Arial,sans-serif; font-size:17px; font-weight:400; line-height:1.6; color:#4A3D3B; text-align:center;">Hi {{ person.first_name|default:'there' }}, we still haven't been able to deliver your order {{ event.OrderNumber }}. We'd love to get it to you.</p>
+                <h1 class="pt-h1" style="margin:0 0 20px; font-family:'Cabinet Grotesk','Helvetica Neue',Helvetica,Arial,sans-serif; font-size:44px; font-weight:600; line-height:1.15; color:#231F20; text-align:center;">Final delivery attempt.</h1>
+                <p style="margin:0 auto; max-width:600px; font-family:'Inter Tight','Helvetica Neue',Helvetica,Arial,sans-serif; font-size:17px; font-weight:400; line-height:1.6; color:#4A3D3B; text-align:center;">Hi {{ person.first_name|default:'there' }}, the courier still couldn't reach you to deliver your order {{ event.OrderNumber }}. They'll make one last attempt on the next business day.</p>
               </td>
             </tr>
             <tr>
@@ -103,15 +103,15 @@
             </tr>
             <tr>
               <td bgcolor="#EAEAEA" class="pt-card" style="background-color:#EAEAEA; border-radius:10px; padding:40px 56px; text-align:left;">
-                <p style="margin:0 0 20px; font-family:'Cabinet Grotesk','Helvetica Neue',Helvetica,Arial,sans-serif; font-size:22px; font-weight:500; line-height:1.3; color:#231F20;">Help us reach you</p>
+                <p style="margin:0 0 20px; font-family:'Cabinet Grotesk','Helvetica Neue',Helvetica,Arial,sans-serif; font-size:22px; font-weight:500; line-height:1.3; color:#231F20;">Make sure we can reach you</p>
                 <table border="0" cellpadding="0" cellspacing="0" role="presentation" width="100%" style="margin:0 0 20px;">
                   <tr>
                     <td valign="top" width="40" style="width:40px; padding:0;">
                       <div style="width:28px; height:28px; border-radius:14px; background-color:#231F20; color:#FFFFFF; font-family:'Inter Tight','Helvetica Neue',Helvetica,Arial,sans-serif; font-size:14px; font-weight:500; line-height:28px; text-align:center;">1</div>
                     </td>
                     <td valign="top" style="padding:2px 0 0;">
-                      <p style="margin:0 0 4px; font-family:'Inter Tight','Helvetica Neue',Helvetica,Arial,sans-serif; font-size:16px; font-weight:500; line-height:1.5; color:#231F20;">Watch out for the courier's call</p>
-                      <p style="margin:0; font-family:'Inter Tight','Helvetica Neue',Helvetica,Arial,sans-serif; font-size:15px; font-weight:400; line-height:1.6; color:#4A3D3B;">They'll keep trying on business days. Answer calls from unknown numbers until your order arrives.</p>
+                      <p style="margin:0 0 4px; font-family:'Inter Tight','Helvetica Neue',Helvetica,Arial,sans-serif; font-size:16px; font-weight:500; line-height:1.5; color:#231F20;">Keep your phone close</p>
+                      <p style="margin:0; font-family:'Inter Tight','Helvetica Neue',Helvetica,Arial,sans-serif; font-size:15px; font-weight:400; line-height:1.6; color:#4A3D3B;">Answer calls from unknown numbers and look out for the delivery OTP by SMS.</p>
                     </td>
                   </tr>
                 </table>
@@ -182,8 +182,8 @@
             </tr>
             <tr>
               <td bgcolor="#EAEAEA" class="pt-card" style="background-color:#EAEAEA; border-radius:10px; padding:40px 56px; text-align:left;">
-                <p style="margin:0 0 20px; font-family:'Cabinet Grotesk','Helvetica Neue',Helvetica,Arial,sans-serif; font-size:22px; font-weight:500; line-height:1.3; color:#231F20;">If we still can't deliver</p>
-                <p style="margin:0 0 16px; font-family:'Inter Tight','Helvetica Neue',Helvetica,Arial,sans-serif; font-size:15px; font-weight:400; line-height:1.6; color:#4A3D3B;">If the courier can't reach you after two re-delivery attempts, we'll cancel your order and refund the cost of your products.</p>
+                <p style="margin:0 0 20px; font-family:'Cabinet Grotesk','Helvetica Neue',Helvetica,Arial,sans-serif; font-size:22px; font-weight:500; line-height:1.3; color:#231F20;">If this attempt fails</p>
+                <p style="margin:0 0 16px; font-family:'Inter Tight','Helvetica Neue',Helvetica,Arial,sans-serif; font-size:15px; font-weight:400; line-height:1.6; color:#4A3D3B;">We'll cancel your order and refund the cost of your products.</p>
                 <p style="margin:0 0 0px; font-family:'Inter Tight','Helvetica Neue',Helvetica,Arial,sans-serif; font-size:15px; font-weight:400; line-height:1.6; color:#4A3D3B;">The delivery fee and any transaction charges from your bank or payment provider can't be refunded.</p>
               </td>
             </tr>

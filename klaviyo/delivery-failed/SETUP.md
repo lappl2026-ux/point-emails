@@ -10,7 +10,7 @@ When a courier (Aramex, GIG or PWGS) can't reach a customer:
 | File | Email | Subject | Preview text |
 |---|---|---|---|
 | `1-delivery-attempt-failed.html` | Sent straight away | We couldn't reach you for your delivery | Your courier will try again on the next business day. |
-| `2-delivery-reminder.html` | Sent 24 hours later if not delivered | Your order is still waiting for you | We still haven't been able to deliver your order. Send us another number. |
+| `2-final-attempt.html` | Final attempt notice | Final delivery attempt: your order {{ event.OrderNumber }} | The courier will make one last attempt on the next business day. |
 
 ---
 
@@ -102,7 +102,7 @@ If a courier doesn't update the delivery status in Shopify, your team can mark t
    - Turn UTM tracking off as well, since this is a service email.
 3. **Time delay:** 1 day.
 4. **Conditional split:** *What someone has done* → **Order Delivered** → **zero times** → **since starting this flow**.
-   - **YES:** Email 2, `2-delivery-reminder.html`, with Smart Sending OFF.
+   - **YES:** Email 2, `2-final-attempt.html`, with Smart Sending OFF.
    - **NO:** end.
 5. **Reply-to address.** Set it on both emails to an inbox your team checks, e.g. orders@ or support@. Customers send their alternative number by replying to the email.
 6. **Mark both emails Transactional.**
