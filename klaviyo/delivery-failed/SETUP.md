@@ -92,7 +92,7 @@ If a courier doesn't update the delivery status in Shopify, your team can mark t
 - **Condition:** tag `delivered`
 - **Action:** send the same "Order Delivered" event.
 
-## 4. Klaviyo flow: `DeliveryFailed`
+## 4. Klaviyo flows: `Flow05_DeliveryFailed` and `Flow06_FinalDeliveryAttempt`
 
 1. **Create Flow → Build your own.**
    - Trigger: metric **Delivery Attempt Failed**. The metric only appears after the first test event has been sent.

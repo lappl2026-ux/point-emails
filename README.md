@@ -50,7 +50,7 @@ Paste into the flow email's HTML editor. Klaviyo adds UTMs automatically (source
 | cart-abandonment | Flow03_AbandonedCart (emails 1 and 2) |
 | checkout-abandonment | Flow04_AbandonedCheckout (emails 1 and 2) |
 | back-in-stock | BackInStock (emails 1 and 2) |
-| delivery-failed | DeliveryFailed: triggered by the `delivery-failed` order tag through Shopify Flow (email 1 straight away, email 2 final attempt notice). Setup in `delivery-failed/SETUP.md` |
+| delivery-failed | Flow05_DeliveryFailed (email 1, `1-delivery-attempt-failed`) and Flow06_FinalDeliveryAttempt (`2-final-attempt`). Shopify Flow setup in `delivery-failed/SETUP.md` |
 
 ## Zoho Campaigns (`zoho/`)
 Paste into the campaign's HTML editor. Use single quotes for font names inside `style=""` (Zoho breaks double quotes).
