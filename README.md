@@ -2,7 +2,7 @@
 
 Every live email template for thepoint.ng, by platform. The code here should match what's pasted into each platform. When something changes, update it here first, then paste it into the platform.
 
-Last updated: 2 Dec 2026
+Last updated: 7 Dec 2026
 
 ## Shopify notifications (`shopify/notifications/`)
 Paste into Settings → Notifications → [notification] → Edit code. Liquid.
@@ -63,6 +63,16 @@ Paste into the campaign's HTML editor. Use single quotes for font names inside `
 | campaigns/moonshot-followup | Moonshot event follow-up |
 | survey/1-post-delivery-survey | Post-delivery survey |
 | survey/2-survey-reminder | Survey reminder |
+
+## Zoho Bookings: White Glove Service (`zoho/bookings/`)
+Paste into each notification's HTML editor in Zoho Bookings. Merge tags use `%...%`. Links use `utm_campaign=white_glove`.
+
+| File | Notification |
+|---|---|
+| bookings/1-scheduled | Appointment scheduled |
+| bookings/2-rescheduled | Appointment rescheduled |
+| bookings/3-cancelled | Appointment cancelled |
+| bookings/4-completed | Appointment completed |
 
 ## Tracking (`tracking/`)
 `Point_UTM_Tracker.xlsx`: live campaign links and Smart URLs, event and printed-card QR codes, the Shopify notification list, a link map of every email (read from the code in this repository), and the Redington co-op ad links.
