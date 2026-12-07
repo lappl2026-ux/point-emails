@@ -73,6 +73,7 @@ Paste into each notification's HTML editor in Zoho Bookings. Merge tags use `%..
 | bookings/2-rescheduled | Appointment rescheduled |
 | bookings/3-cancelled | Appointment cancelled |
 | bookings/4-completed | Appointment completed |
+| bookings/5-reminder | Appointment reminder |
 
 ## Tracking (`tracking/`)
 `Point_UTM_Tracker.xlsx`: live campaign links and Smart URLs, event and printed-card QR codes, the Shopify notification list, a link map of every email (read from the code in this repository), and the Redington co-op ad links.
