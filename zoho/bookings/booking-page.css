@@ -1,0 +1,92 @@
+/* Point – Zoho Bookings booking page
+   Upload: Booking Pages > Workspace Properties > Custom CSS
+   Brand: text #231F20 / #4A3D3B / #5C5C5C, cards #EAEAEA, rules #9E9E9E, hover #00AEEF
+   Fonts: Cabinet Grotesk (headings), Inter Tight (body) */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&display=swap');
+@import url('https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@500,600,700&display=swap');
+
+/* ---------- Type ---------- */
+body, button, input, select, textarea, label, p, span, div, a, li, td, th {
+  font-family: 'Inter Tight', 'Helvetica Neue', Helvetica, Arial, sans-serif !important;
+}
+h1, h2, h3, h4, h5, h6,
+[class*="title" i], [class*="heading" i], [class*="header" i] h1 {
+  font-family: 'Cabinet Grotesk', 'Helvetica Neue', Helvetica, Arial, sans-serif !important;
+  font-weight: 600 !important;
+  color: #231F20 !important;
+  letter-spacing: -0.01em;
+}
+body { color: #231F20 !important; -webkit-font-smoothing: antialiased; }
+p, [class*="desc" i] { color: #4A3D3B !important; line-height: 1.6 !important; }
+
+/* ---------- Links ---------- */
+a { color: #231F20 !important; text-underline-offset: 2px; }
+a:hover, a:focus { color: #00AEEF !important; }
+
+/* ---------- Buttons (Book, Next, Confirm, time slots) ---------- */
+button, [role="button"], input[type="submit"], [class*="btn" i], [class*="slot" i] {
+  border-radius: 5px !important;
+  transition: background-color .15s ease, color .15s ease, border-color .15s ease;
+}
+[class*="slot" i], [class*="time" i] button {
+  background: transparent !important;
+  border: 1.5px solid #231F20 !important;
+  color: #231F20 !important;
+  font-weight: 500 !important;
+}
+button:hover, [role="button"]:hover, [class*="btn" i]:hover, [class*="slot" i]:hover,
+[class*="slot" i][class*="select" i], [class*="slot" i][class*="active" i] {
+  background-color: #00AEEF !important;
+  border-color: #00AEEF !important;
+  color: #FFFFFF !important;
+}
+/* Primary buttons: dark, hover blue */
+button[type="submit"], [class*="primary" i], [class*="confirm" i] button, [class*="book" i] > button {
+  background-color: #231F20 !important;
+  border: 1.5px solid #231F20 !important;
+  color: #FFFFFF !important;
+}
+
+/* ---------- Calendar ---------- */
+[class*="calendar" i] [class*="select" i],
+[class*="calendar" i] [class*="active" i],
+[class*="calendar" i] [aria-selected="true"],
+[class*="date" i][class*="select" i] {
+  background-color: #231F20 !important;
+  border-color: #231F20 !important;
+  color: #FFFFFF !important;
+  border-radius: 5px !important;
+}
+[class*="calendar" i] [class*="today" i] { color: #00AEEF !important; }
+[class*="calendar" i] td:hover, [class*="calendar" i] [class*="day" i]:hover {
+  border-radius: 5px !important;
+}
+[class*="disable" i] { color: #9E9E9E !important; }
+
+/* ---------- Cards and inputs ---------- */
+[class*="card" i], [class*="container" i] > [class*="panel" i] {
+  border-radius: 10px !important;
+  border-color: #9E9E9E !important;
+}
+input, select, textarea {
+  border: 1px solid #9E9E9E !important;
+  border-radius: 5px !important;
+  color: #231F20 !important;
+}
+input:focus, select:focus, textarea:focus {
+  border-color: #00AEEF !important;
+  outline: none !important;
+  box-shadow: 0 0 0 2px rgba(0, 174, 239, .2) !important;
+}
+
+/* ---------- Hide the "PW" service picture ----------
+   Zoho draws initials when a service has no image. If it is still showing
+   after upload, right-click the PW square > Inspect, copy its class name
+   and replace the selectors below with it. */
+[class*="service" i] [class*="avatar" i],
+[class*="service" i] [class*="initial" i],
+[class*="service" i] [class*="thumb" i],
+[class*="serviceImg" i], [class*="service-img" i], [class*="serviceImage" i] {
+  display: none !important;
+}
