@@ -114,7 +114,7 @@
             </tr>
             <tr>              
               <td style="padding:0;">                
-<!--{% if event.Name %}-->
+<!--{% if event|lookup:'Product Name' %}-->
                 <table border="0" cellpadding="0" cellspacing="0" role="presentation" style="width:100%;" width="100%">                  
                   <tr>                    
                     <td align="center" bgcolor="#EAEAEA" class="pt-card" style="background-color:#EAEAEA; border-radius:10px; padding:40px 90px; text-align:center;">                      
@@ -123,17 +123,17 @@
                       </p>
                       <table border="0" cellpadding="0" cellspacing="0" role="presentation" style="margin:0 0 24px;" width="100%">                        
                         <tr>                          
-                          <td align="center" class="pt-img-box" height="320" style="height:320px; text-align:center; vertical-align:middle;" valign="middle">                            <a href="{{ event.URL }}" style="text-decoration:none;" target="_blank"> 
+                          <td align="center" class="pt-img-box" height="320" style="height:320px; text-align:center; vertical-align:middle;" valign="middle">                            <a href="https://thepoint.ng{{ event.URL|cut:'https://at7wm1-w7.myshopify.com'|cut:'https://thepoint.ng' }}" style="text-decoration:none;" target="_blank"> 
                               <img alt="Your Point product" class="pt-img-fit" src="{{ event.ImageURL }}" style="display:block; margin:0 auto; width:auto; height:auto; max-width:100%; max-height:320px; border:0;" width="400"/></a>
                           </td>
                         </tr>
                       </table>
                       <p style="margin:0 0 8px; font-family:'Cabinet Grotesk','Helvetica Neue',Helvetica,Arial,sans-serif; font-size:28px; font-weight:600; line-height:1.2; color:#231F20; text-align:center;">
-                        {{ event.Name }}
+                        {{ event|lookup:'Product Name' }}
                       </p>
 <!--{% if event.Price %}-->
                       <p style="margin:0 0 26px; font-family:'Inter Tight','Helvetica Neue',Helvetica,Arial,sans-serif; font-size:16px; font-weight:500; line-height:1.5; color:#231F20; text-align:center;">
-                        {{ event.Price|striptags }}
+                        {% currency_format event.Price %}
                       </p><!--{% endif %}-->
                       <a class="pt-btn-light" href="https://thepoint.ng/cart" rel="noopener noreferrer" style="display:inline-block; padding:15px 28px; border:1.5px solid #231F20; border-radius:5px; background-color:transparent; font-family:'Inter Tight','Helvetica Neue',Helvetica,Arial,sans-serif; font-size:15px; font-weight:500; line-height:1.2; color:#231F20; text-decoration:none;" target="_blank">Finish your order</a>
                     </td>
