@@ -2,7 +2,7 @@
 
 Every live email template for thepoint.ng, by platform. The code here should match what's pasted into each platform. When something changes, update it here first, then paste it into the platform.
 
-Last updated: 7 Dec 2026
+Last updated: 23 Dec 2026
 
 ## Shopify notifications (`shopify/notifications/`)
 Paste into Settings → Notifications → [notification] → Edit code. Liquid.
@@ -51,6 +51,7 @@ Paste into the flow email's HTML editor. Klaviyo adds UTMs automatically (source
 | checkout-abandonment | Flow04_AbandonedCheckout (emails 1 and 2) |
 | back-in-stock | BackInStock (emails 1 and 2) |
 | delivery-failed | Flow05_DeliveryFailed (email 1, `1-delivery-attempt-failed`) and Flow06_FinalDeliveryAttempt (`2-final-attempt`). Shopify Flow setup in `delivery-failed/SETUP.md` |
+| pickup-reminder | Collection centre pickup: Flow07_PickupLastDay (`1-last-day-to-pick-up`) and Flow08_PickupFinalReminder (`2-final-reminder`), triggered by order tags through Shopify Flow. Setup in `pickup-reminder/SETUP.md` |
 
 ## Zoho Campaigns (`zoho/`)
 Paste into the campaign's HTML editor. Use single quotes for font names inside `style=""` (Zoho breaks double quotes).
