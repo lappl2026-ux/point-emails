@@ -17,13 +17,18 @@
     {%- capture cto_item -%}{{ cto_li.product.title | default: cto_li.title }}{% if cto_item_eta != blank %} ({{ cto_item_eta }}){% endif %}{%- endcapture -%}
     {%- if cto_li.fulfillable_quantity > 0 -%}
       {%- assign cto_pending = true -%}
-      {%- capture cto_pending_names -%}{%- if cto_pending_names != blank -%}{{ cto_pending_names }} and {% endif -%}{{ cto_item }}{%- endcapture -%}
+      {%- capture cto_pending_names -%}{%- if cto_pending_names != blank -%}{{ cto_pending_names }}||{% endif -%}{{ cto_item }}{%- endcapture -%}
     {%- endif -%}
-    {%- capture cto_names -%}{%- if cto_names != blank -%}{{ cto_names }} and {% endif -%}{{ cto_item }}{%- endcapture -%}
+    {%- capture cto_names -%}{%- if cto_names != blank -%}{{ cto_names }}||{% endif -%}{{ cto_item }}{%- endcapture -%}
   {%- else -%}
     {%- assign cto_other_items = true -%}
   {%- endif -%}
 {%- endfor -%}
+{%- assign cto_arr = cto_names | split: '||' -%}
+{%- capture cto_names -%}{%- for x in cto_arr -%}{%- unless forloop.first -%}{%- if forloop.last %} and {% else %}, {% endif -%}{%- endunless -%}{{ x }}{%- endfor -%}{%- endcapture -%}
+{%- assign cto_arr = cto_pending_names | split: '||' -%}
+{%- capture cto_pending_names -%}{%- for x in cto_arr -%}{%- unless forloop.first -%}{%- if forloop.last %} and {% else %}, {% endif -%}{%- endunless -%}{{ x }}{%- endfor -%}{%- endcapture -%}
+
 
 {% assign delivery_method_types = delivery_agreements | map: 'delivery_method_type' | uniq %}
 {% if delivery_method_types.size > 1 %}
