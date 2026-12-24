@@ -80,8 +80,8 @@ Paste into each notification's HTML editor in Zoho Bookings. Merge tags use `%..
 ## Tracking (`tracking/`)
 `Point_UTM_Tracker.xlsx`: live campaign links and Smart URLs, event and printed-card QR codes, the Shopify notification list, a link map of every email (read from the code in this repository), and the Redington co-op ad links.
 
-## Built-to-order (CTO) items
-Shopify emails detect CTO items by the `_cto_product` or `_buildToOrder` line item property (set by the theme). They show each item's `Estimated delivery` property, plus a "Built to order" card: lead time and the 48-hour cancellation rule (invoices, order confirmation, order edited), the deposit balance (order confirmation), and "still being built" when an order ships without its CTO item (shipping confirmation, shipping update, out for delivery, delivered). Each CTO item is listed with its own estimate; if it has none, no estimate is shown.
+## Configure-to-order (CTO) items
+Shopify emails detect CTO items by the `_cto_product` or `_buildToOrder` line item property (set by the theme). They show each item's `Estimated delivery` property, plus a "Configure to order" card: lead time and the 48-hour cancellation rule (invoices, order confirmation, order edited), the deposit balance (order confirmation), and "still being built" when an order ships without its CTO item (shipping confirmation, shipping update, out for delivery, delivered). Each CTO item is listed with its own estimate; if it has none, no estimate is shown.
 
 ## Point Concierge (Shopify local delivery)
 - `shopify/notifications/local-order-delivered` → Local order delivered (replaces the Zoho "completed" email)

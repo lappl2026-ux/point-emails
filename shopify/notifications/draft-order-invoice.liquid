@@ -17,7 +17,7 @@
   {%- assign deposit_balance = total_price | minus: deposit_amount -%}
   {%- assign deposit_due_at = payment_terms.next_payment.due_at -%}
   {%- capture deposit_due_text -%}
-    {%- if payment_terms.type == 'fulfillment' -%}on fulfilment
+    {%- if payment_terms.type == 'fulfillment' -%}once your order is fulfilled before delivery
     {%- elsif payment_terms.type == 'receipt' -%}on receipt
     {%- elsif deposit_due_at and payment_terms.type != 'relative' -%}{{ deposit_due_at | date: format: 'date' }}
     {%- else -%}later
@@ -28,7 +28,7 @@
 {%- assign shipping_label = shipping_method.title -%}
 {%- assign shipping_label_lower = shipping_method.title | downcase -%}
 {%- if delivery_method == 'local' or shipping_label_lower contains 'local delivery' or shipping_label_lower contains 'concierge' -%}{%- assign shipping_label = 'Point Concierge' -%}{%- endif -%}
-{%- comment -%} Built to order (CTO): items carry the _cto_product / _buildToOrder line property {%- endcomment -%}
+{%- comment -%} Configure to order (CTO): items carry the _cto_product / _buildToOrder line property {%- endcomment -%}
 {%- assign cto_order = false -%}
 {%- assign cto_pending = false -%}
 {%- assign cto_other_items = false -%}
@@ -279,11 +279,11 @@
             <tr><td height="10" style="height:10px; font-size:0; line-height:0;">&nbsp;</td></tr>
             <tr>
               <td class="point-card card-pad" bgcolor="#EAEAEA" style="background-color:#EAEAEA; border-radius:10px; padding:32px;">
-                <p style="margin:0 0 6px; font-family:'Inter Tight','Helvetica Neue',Helvetica,Arial,sans-serif; font-size:11px; font-weight:500; line-height:1.4; letter-spacing:0.08em; text-transform:uppercase; color:#5C5C5C;">Built to order</p>
+                <p style="margin:0 0 6px; font-family:'Inter Tight','Helvetica Neue',Helvetica,Arial,sans-serif; font-size:11px; font-weight:500; line-height:1.4; letter-spacing:0.08em; text-transform:uppercase; color:#5C5C5C;">Configure to order</p>
                 <h3 style="margin:0 0 12px; font-family:'Cabinet Grotesk','Helvetica Neue',Helvetica,Arial,sans-serif; font-size:22px; font-weight:500; line-height:1.3; color:#231F20;">Your Mac is configured to order</h3>
                 <p style="margin:0 0 10px; font-family:'Inter Tight','Helvetica Neue',Helvetica,Arial,sans-serif; font-size:15px; font-weight:400; line-height:1.6; color:#4A3D3B;">Built to your configuration: {{ cto_names }}.{% if cto_other_items %} The rest of your order ships separately, as soon as it’s ready.{% endif %}</p>
-                {% if has_deposit %}<p style="margin:0 0 10px; font-family:'Inter Tight','Helvetica Neue',Helvetica,Arial,sans-serif; font-size:15px; font-weight:400; line-height:1.6; color:#4A3D3B;">A deposit of <b style="font-weight:500; color:#231F20;">{{ deposit_amount | money }}</b> is due today. The balance of <b style="font-weight:500; color:#231F20;">{{ deposit_balance | money }}</b> is due before your Mac ships.</p>{% endif %}
-                <p style="margin:0 0 0px; font-family:'Inter Tight','Helvetica Neue',Helvetica,Arial,sans-serif; font-size:15px; font-weight:400; line-height:1.6; color:#4A3D3B;">Built-to-order items can’t be cancelled more than 48 hours after payment.</p>
+                {% if has_deposit %}<p style="margin:0 0 10px; font-family:'Inter Tight','Helvetica Neue',Helvetica,Arial,sans-serif; font-size:15px; font-weight:400; line-height:1.6; color:#4A3D3B;">A deposit of <b style="font-weight:500; color:#231F20;">{{ deposit_amount | money }}</b> is due today. The balance of <b style="font-weight:500; color:#231F20;">{{ deposit_balance | money }}</b> is due once your order is fulfilled before delivery.</p>{% endif %}
+                <p style="margin:0 0 0px; font-family:'Inter Tight','Helvetica Neue',Helvetica,Arial,sans-serif; font-size:15px; font-weight:400; line-height:1.6; color:#4A3D3B;">Configure-to-order items can’t be cancelled more than 48 hours after payment.</p>
               </td>
             </tr>
             {% endif %}
