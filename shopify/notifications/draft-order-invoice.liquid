@@ -1,3 +1,15 @@
+{%- comment -%} Deposit: add the tag deposit-NN (e.g. deposit-30) to the draft order {%- endcomment -%}
+{%- assign deposit_pct = 0 -%}
+{%- for deposit_tag in tags -%}
+  {%- assign deposit_tag_lower = deposit_tag | downcase | strip -%}
+  {%- if deposit_tag_lower contains 'deposit-' -%}{%- assign deposit_pct = deposit_tag_lower | remove: 'deposit-' | remove: '%' | strip | plus: 0 -%}{%- endif -%}
+{%- endfor -%}
+{%- if deposit_pct > 0 and deposit_pct < 100 -%}
+  {%- assign deposit_amount = total_price | times: deposit_pct | divided_by: 100 -%}
+  {%- assign deposit_balance = total_price | minus: deposit_amount -%}
+{%- else -%}
+  {%- assign deposit_pct = 0 -%}
+{%- endif -%}
 {%- comment -%} Point Concierge = Shopify local delivery {%- endcomment -%}
 {%- assign shipping_label = shipping_method.title -%}
 {%- assign shipping_label_lower = shipping_method.title | downcase -%}
@@ -249,6 +261,7 @@
                 <p style="margin:0 0 6px; font-family:'Inter Tight','Helvetica Neue',Helvetica,Arial,sans-serif; font-size:11px; font-weight:500; line-height:1.4; letter-spacing:0.08em; text-transform:uppercase; color:#5C5C5C;">Built to order</p>
                 <h3 style="margin:0 0 12px; font-family:'Cabinet Grotesk','Helvetica Neue',Helvetica,Arial,sans-serif; font-size:22px; font-weight:500; line-height:1.3; color:#231F20;">Your Mac is configured to order</h3>
                 <p style="margin:0 0 10px; font-family:'Inter Tight','Helvetica Neue',Helvetica,Arial,sans-serif; font-size:15px; font-weight:400; line-height:1.6; color:#4A3D3B;">Built to your configuration: {{ cto_names }}.{% if cto_other_items %} The rest of your order ships separately, as soon as it’s ready.{% endif %}</p>
+                {% if deposit_pct > 0 %}<p style="margin:0 0 10px; font-family:'Inter Tight','Helvetica Neue',Helvetica,Arial,sans-serif; font-size:15px; font-weight:400; line-height:1.6; color:#4A3D3B;">A {{ deposit_pct }}% deposit of <b style="font-weight:500; color:#231F20;">{{ deposit_amount | money }}</b> is due today. The balance of <b style="font-weight:500; color:#231F20;">{{ deposit_balance | money }}</b> is due before your Mac ships.</p>{% endif %}
                 <p style="margin:0 0 0px; font-family:'Inter Tight','Helvetica Neue',Helvetica,Arial,sans-serif; font-size:15px; font-weight:400; line-height:1.6; color:#4A3D3B;">Built-to-order items can’t be cancelled more than 48 hours after payment.</p>
               </td>
             </tr>
@@ -864,7 +877,38 @@
       </table>
 
       <table class="row subtotal-table subtotal-table--total">
-      {% if payment_terms %}
+      {% if deposit_pct > 0 %}
+<tr class="subtotal-line">
+  <td class="subtotal-line__title">
+    <p>
+      <span>Total</span>
+    </p>
+  </td>
+  <td class="subtotal-line__value">
+      <strong>{{ total_price | money_with_currency }}</strong>
+  </td>
+</tr>
+<tr class="subtotal-line">
+  <td class="subtotal-line__title">
+    <p>
+      <span>Deposit due today ({{ deposit_pct }}%)</span>
+    </p>
+  </td>
+  <td class="subtotal-line__value">
+      <strong>{{ deposit_amount | money_with_currency }}</strong>
+  </td>
+</tr>
+<tr class="subtotal-line">
+  <td class="subtotal-line__title">
+    <p>
+      <span>Balance due later</span>
+    </p>
+  </td>
+  <td class="subtotal-line__value">
+      <strong>{{ deposit_balance | money_with_currency }}</strong>
+  </td>
+</tr>
+      {% elsif payment_terms %}
         
 <tr class="subtotal-line">
   <td class="subtotal-line__title">
@@ -908,6 +952,17 @@
   </td>
 </tr>
 
+          {% elsif payment_terms.type == 'relative' %}
+<tr class="subtotal-line">
+  <td class="subtotal-line__title">
+    <p>
+      <span>Total due later</span>
+    </p>
+  </td>
+  <td class="subtotal-line__value">
+      <strong>{{ next_amount_due | money_with_currency }}</strong>
+  </td>
+</tr>
           {% else %}
             
 <tr class="subtotal-line">
