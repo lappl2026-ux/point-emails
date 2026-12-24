@@ -2,7 +2,7 @@
 
 Every live email template for thepoint.ng, by platform. The code here should match what's pasted into each platform. When something changes, update it here first, then paste it into the platform.
 
-Last updated: 23 Dec 2026
+Last updated: 24 Dec 2026
 
 ## Shopify notifications (`shopify/notifications/`)
 Paste into Settings → Notifications → [notification] → Edit code. Liquid.
@@ -79,3 +79,6 @@ Paste into each notification's HTML editor in Zoho Bookings. Merge tags use `%..
 
 ## Tracking (`tracking/`)
 `Point_UTM_Tracker.xlsx`: live campaign links and Smart URLs, event and printed-card QR codes, the Shopify notification list, a link map of every email (read from the code in this repository), and the Redington co-op ad links.
+
+## Built-to-order (CTO) items
+Shopify emails detect CTO items by the `_cto_product` or `_buildToOrder` line item property (set by the theme). They show each item's `Estimated delivery` property, plus a "Built to order" card: lead time and the 48-hour cancellation rule (invoices, order confirmation, order edited), the deposit balance (order confirmation), and "still being built" when an order ships without its CTO item (shipping confirmation, shipping update, out for delivery, delivered). If an item has no estimate, the card falls back to "Ships in 3–5 weeks".
