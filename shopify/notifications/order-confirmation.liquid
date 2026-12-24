@@ -331,7 +331,6 @@
             <tr><td height="10" style="height:10px; font-size:0; line-height:0;">&nbsp;</td></tr>
             <tr>
               <td class="point-card card-pad" bgcolor="#EAEAEA" style="background-color:#EAEAEA; border-radius:10px; padding:32px;">
-                <p style="margin:0 0 6px; font-family:'Inter Tight','Helvetica Neue',Helvetica,Arial,sans-serif; font-size:11px; font-weight:500; line-height:1.4; letter-spacing:0.08em; text-transform:uppercase; color:#5C5C5C;">Point Concierge</p>
                 <h3 style="margin:0 0 12px; font-family:'Cabinet Grotesk','Helvetica Neue',Helvetica,Arial,sans-serif; font-size:22px; font-weight:500; line-height:1.3; color:#231F20;">Your Point Concierge visit</h3>
                 <p style="margin:0 0 20px; font-family:'Inter Tight','Helvetica Neue',Helvetica,Arial,sans-serif; font-size:15px; font-weight:400; line-height:1.6; color:#4A3D3B;">Your order includes a Point Concierge visit. Two Point specialists will bring your order to you, help you set up your device and move your data across.</p>
                 <p style="margin:0 0 12px; font-family:'Inter Tight','Helvetica Neue',Helvetica,Arial,sans-serif; font-size:11px; font-weight:500; line-height:1.4; letter-spacing:0.08em; text-transform:uppercase; color:#5C5C5C;">What happens next</p>
@@ -3984,7 +3983,9 @@
                         <h4>Shipping method</h4>
                         {%- assign unique_shipping_titles = shipping_methods | map: 'title' | uniq -%}
                         <p>
-                          {%- if unique_shipping_titles.size == 1 and delivery_promise_branded_shipping_line -%}
+                          {%- if is_concierge -%}
+                            Point Concierge
+                          {%- elsif unique_shipping_titles.size == 1 and delivery_promise_branded_shipping_line -%}
                             {{ delivery_promise_branded_shipping_line }}
                           {%- else -%}
                             {%- for shipping_title in unique_shipping_titles -%}
@@ -3997,26 +3998,26 @@
                     {% elsif shipping_method %}
                       <td class="customer-info__item">
                         <h4>Shipping method</h4>
-                        <p>
+                        <p>{% if is_concierge %}Point Concierge{% else %}
                           {% if delivery_promise_branded_shipping_line %}
                             {{ delivery_promise_branded_shipping_line }}
                           {% else %}
                             {{ shipping_method.title }}
                           {% endif %}
-                        </p>
+                        {% endif %}</p>
                         {{ collection_centre_details }}
                       </td>
                     {% endif %}
                   {% elsif shipping_method %}
                     <td class="customer-info__item">
                       <h4>Shipping method</h4>
-                      <p>
+                      <p>{% if is_concierge %}Point Concierge{% else %}
                         {% if delivery_promise_branded_shipping_line %}
                           {{ delivery_promise_branded_shipping_line }}
                         {% else %}
                           {{ shipping_method.title }}
                         {% endif %}
-                      </p>
+                      {% endif %}</p>
                       {{ collection_centre_details }}
                     </td>
                   {% endif %}
