@@ -17,7 +17,7 @@
   {%- assign deposit_balance = total_price | minus: deposit_amount -%}
   {%- assign deposit_due_at = payment_terms.next_payment.due_at -%}
   {%- capture deposit_due_text -%}
-    {%- if payment_terms.type == 'fulfillment' -%}once your order is fulfilled before delivery
+    {%- if payment_terms.type == 'fulfillment' -%}upon fulfilment
     {%- elsif payment_terms.type == 'receipt' -%}on receipt
     {%- elsif deposit_due_at and payment_terms.type != 'relative' -%}{{ deposit_due_at | date: format: 'date' }}
     {%- else -%}later
