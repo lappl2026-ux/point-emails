@@ -82,3 +82,8 @@ Paste into each notification's HTML editor in Zoho Bookings. Merge tags use `%..
 
 ## Built-to-order (CTO) items
 Shopify emails detect CTO items by the `_cto_product` or `_buildToOrder` line item property (set by the theme). They show each item's `Estimated delivery` property, plus a "Built to order" card: lead time and the 48-hour cancellation rule (invoices, order confirmation, order edited), the deposit balance (order confirmation), and "still being built" when an order ships without its CTO item (shipping confirmation, shipping update, out for delivery, delivered). Each CTO item is listed with its own estimate; if it has none, no estimate is shown.
+
+## Point Concierge (Shopify local delivery)
+- `shopify/notifications/local-order-delivered` → Local order delivered (replaces the Zoho White Glove "completed" email)
+- `shopify/notifications/local-order-missed-delivery` → Local order missed delivery (replaces the Zoho "We missed you" email)
+- Order confirmation shows a Point Concierge / White Glove card when the delivery method is local delivery or the shipping method name contains "Concierge".
