@@ -1,3 +1,7 @@
+{%- comment -%} Point Concierge = Shopify local delivery {%- endcomment -%}
+{%- assign shipping_label = shipping_method.title -%}
+{%- assign shipping_label_lower = shipping_method.title | downcase -%}
+{%- if delivery_method == 'local' or shipping_label_lower contains 'local delivery' or shipping_label_lower contains 'concierge' -%}{%- assign shipping_label = 'Point Concierge' -%}{%- endif -%}
 {%- comment -%} Built to order (CTO): items carry the _cto_product / _buildToOrder line property {%- endcomment -%}
 {%- assign cto_order = false -%}
 {%- assign cto_pending = false -%}
@@ -355,7 +359,7 @@
   {% if delivery_agreement.line_items != blank %}
     {% if delivery_agreements.size > 1 %}
       <h4 class="order-list__delivery-method-type">
-        {{ delivery_agreement.delivery_method_name }}  items
+        {% if delivery_agreement.delivery_method_type == 'local' %}Point Concierge{% else %}{{ delivery_agreement.delivery_method_name }}{% endif %}  items
       </h4>
     {% endif %}
     <table class="row">
@@ -1324,7 +1328,7 @@
                   {% if shipping_method %}
                     <td class="customer-info__item">
                       <h4>Shipping method</h4>
-                      <p>{{ shipping_method.title }}</p>
+                      <p>{{ shipping_label }}</p>
                     </td>
                   {% endif %}
                 {% endif %}

@@ -1,3 +1,7 @@
+{%- comment -%} Point Concierge = Shopify local delivery {%- endcomment -%}
+{%- assign shipping_label = shipping_method.title -%}
+{%- assign shipping_label_lower = shipping_method.title | downcase -%}
+{%- if delivery_method == 'local' or shipping_label_lower contains 'local delivery' or shipping_label_lower contains 'concierge' -%}{%- assign shipping_label = 'Point Concierge' -%}{%- endif -%}
 {%- comment -%} Built to order (CTO): items carry the _cto_product / _buildToOrder line property {%- endcomment -%}
 {%- assign cto_order = false -%}
 {%- assign cto_pending = false -%}
@@ -948,7 +952,7 @@
   {% if delivery_agreement.line_items != blank %}
     {% if delivery_agreements.size > 1 %}
       <h4 class="order-list__delivery-method-type">
-        {% if buyer_email_rtl == true %}&rlm;&lrm;<span dir="auto" style="display: inline-block; unicode-bidi: isolate; font-size: inherit;">{% endif %}{{ delivery_agreement.delivery_method_name }}{% if buyer_email_rtl == true %}</span>&lrm;&rlm;{% endif %}  items
+        {% if buyer_email_rtl == true %}&rlm;&lrm;<span dir="auto" style="display: inline-block; unicode-bidi: isolate; font-size: inherit;">{% endif %}{% if delivery_agreement.delivery_method_type == 'local' %}Point Concierge{% else %}{{ delivery_agreement.delivery_method_name }}{% endif %}{% if buyer_email_rtl == true %}</span>&lrm;&rlm;{% endif %}  items
       </h4>
       {% if delivery_agreement.delivery_method_type == 'pick-up' %}
         {% if delivery_agreement.estimated_delivery_date %}
@@ -3509,7 +3513,7 @@
             {% if shipping_method %}
               <td class="customer-info__item">
                 <h4>Shipping method</h4>
-                <p>{% if buyer_email_rtl == true %}&rlm;&lrm;<span dir="auto" style="display: inline-block; unicode-bidi: isolate; font-size: inherit;">{% endif %}{{ shipping_method.title }}{% if buyer_email_rtl == true %}</span>&lrm;&rlm;{% endif %}<br/>{% if buyer_email_rtl == true %}&rlm;&lrm;<span dir="auto" style="display: inline-block; unicode-bidi: isolate; font-size: inherit;">{% endif %}{{ shipping_method.price | money }}{% if buyer_email_rtl == true %}</span>&lrm;&rlm;{% endif %}</p>
+                <p>{% if buyer_email_rtl == true %}&rlm;&lrm;<span dir="auto" style="display: inline-block; unicode-bidi: isolate; font-size: inherit;">{% endif %}{{ shipping_label }}{% if buyer_email_rtl == true %}</span>&lrm;&rlm;{% endif %}<br/>{% if buyer_email_rtl == true %}&rlm;&lrm;<span dir="auto" style="display: inline-block; unicode-bidi: isolate; font-size: inherit;">{% endif %}{{ shipping_method.price | money }}{% if buyer_email_rtl == true %}</span>&lrm;&rlm;{% endif %}</p>
               </td>
             {% endif %}
           </tr>

@@ -1047,7 +1047,7 @@
   {% if delivery_agreement.line_items != blank %}
     {% if delivery_agreements.size > 1 %}
       <h4 class="order-list__delivery-method-type">
-        {{ delivery_agreement.delivery_method_name }}  items
+        {% if delivery_agreement.delivery_method_type == 'local' %}Point Concierge{% else %}{{ delivery_agreement.delivery_method_name }}{% endif %}  items
       </h4>
       {% if split_ship_pickup_notifications %}
         {% if delivery_agreement.delivery_method_type == 'pick-up' %}

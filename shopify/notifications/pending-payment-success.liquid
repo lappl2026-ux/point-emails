@@ -1,3 +1,7 @@
+{%- comment -%} Point Concierge = Shopify local delivery {%- endcomment -%}
+{%- assign shipping_label = shipping_method.title -%}
+{%- assign shipping_label_lower = shipping_method.title | downcase -%}
+{%- if delivery_method == 'local' or shipping_label_lower contains 'local delivery' or shipping_label_lower contains 'concierge' -%}{%- assign shipping_label = 'Point Concierge' -%}{%- endif -%}
 {% assign buyer_email_rtl = false %}{% if locale_direction == 'rtl' %}{% assign buyer_email_rtl = true %}{% endif %}{% capture email_title %}Your payment for {{ order.name }} has been received {% endcapture %}{% capture email_heading %}Your payment for {% if buyer_email_rtl == true %}<span dir="ltr" style="display: inline-block; unicode-bidi: isolate; font-size: inherit;">{% endif %}{{ order.name }}{% if buyer_email_rtl == true %}</span>{% endif %} has been received {% endcapture %}
 
 <!DOCTYPE html>
@@ -1664,7 +1668,7 @@
                   {% if shipping_method %}
                   <td class="customer-info__item">
                     <h4>Shipping method</h4>
-                    <p>{% if buyer_email_rtl == true %}&rlm;&lrm;<span dir="auto" style="display: inline-block; unicode-bidi: isolate; font-size: inherit;">{% endif %}{{ shipping_method.title }}{% if buyer_email_rtl == true %}</span>&lrm;&rlm;{% endif %}</p>
+                    <p>{% if buyer_email_rtl == true %}&rlm;&lrm;<span dir="auto" style="display: inline-block; unicode-bidi: isolate; font-size: inherit;">{% endif %}{{ shipping_label }}{% if buyer_email_rtl == true %}</span>&lrm;&rlm;{% endif %}</p>
                   </td>
                   {% endif %}
                 {% endif %}
