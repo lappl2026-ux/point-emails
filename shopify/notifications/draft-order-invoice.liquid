@@ -16,6 +16,13 @@
 {%- if has_deposit -%}
   {%- assign deposit_balance = total_price | minus: deposit_amount -%}
   {%- assign deposit_due_at = payment_terms.next_payment.due_at -%}
+  {%- capture deposit_due_text -%}
+    {%- if payment_terms.type == 'fulfillment' -%}on fulfilment
+    {%- elsif payment_terms.type == 'receipt' -%}on receipt
+    {%- elsif deposit_due_at and payment_terms.type != 'relative' -%}{{ deposit_due_at | date: format: 'date' }}
+    {%- else -%}later
+    {%- endif -%}
+  {%- endcapture -%}
 {%- endif -%}
 {%- comment -%} Point Concierge = Shopify local delivery {%- endcomment -%}
 {%- assign shipping_label = shipping_method.title -%}
@@ -57,7 +64,7 @@
 {% endif %}
 {% capture email_body %}
   {% if has_deposit %}
-    <b>Deposit of {{ deposit_amount | money }} due today.</b> The balance of {{ deposit_balance | money }} is due {% if deposit_due_at %}{{ deposit_due_at | date: format: 'date' }}{% else %}later{% endif %}.
+    <b>Deposit of {{ deposit_amount | money }} due today.</b> The balance of {{ deposit_balance | money }} is due {{ deposit_due_text }}.
   {% elsif future_due_at %}
     <b>Total due {{ future_due_at | date: format: 'date' }}.</b> {% if item_count > 1 %}These items and their prices{% else %}This item and its price{% endif %} will be reserved for you until that date.
   {% elsif reserve_inventory_until %}
@@ -910,7 +917,7 @@
 <tr class="subtotal-line">
   <td class="subtotal-line__title">
     <p>
-      <span>Balance due {% if deposit_due_at %}{{ deposit_due_at | date: format: 'date' }}{% else %}later{% endif %}</span>
+      <span>Balance due {{ deposit_due_text }}</span>
     </p>
   </td>
   <td class="subtotal-line__value">
